@@ -4,6 +4,10 @@ Audio description for slide-based lecture recordings: detection of the moments t
 describing, generation of candidate descriptions, preference data, post-training, and a
 rule-level evaluation metric.
 
+Project page, with demos you can hear and try: <https://psychias.github.io/ad_for_edu/>.
+Paper: [arXiv 2610.17042](https://arxiv.org/abs/2610.17042). The page's source is on the
+`gh-pages` branch, which has its own README.
+
 A recorded lecture gives a blind or low-vision student the lecturer's speech but not the
 slides, so a deictic reference such as "as you can see here" has no referent. An audio
 description supplies one, under three constraints specific to lectures: it must fit the
