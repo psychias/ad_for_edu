@@ -112,6 +112,7 @@ def lecture_demo() -> None:
         "end": config["end"],
         "title": meta["title"],
         "author": meta["author_name"],
+        "about": config["about"],
         "voice": VOICE,
         "cues": cues,
     }

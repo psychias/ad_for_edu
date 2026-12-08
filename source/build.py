@@ -715,6 +715,7 @@ def build() -> dict[str, str]:
         "TRANSCRIPT": transcript_html(lecture),
         "LECTURE_TITLE": esc(lecture["title"]),
         "LECTURE_AUTHOR": esc(lecture["author"]),
+        "LECTURE_ABOUT": esc(lecture["about"]),
         "LECTURE_FROM": clock(lecture["start"]),
         "LECTURE_TO": clock(lecture["end"]),
         "LECTURE_LENGTH": str(round(lecture["end"] - lecture["start"])),

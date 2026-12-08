@@ -1,12 +1,13 @@
 {
-  "note": "The lecture demo: one minute of a corpus lecture, played from its YouTube upload, with three of the paper's reference descriptions spoken at their moments. The descriptions are read from the AD4Edu-SFT release by output_id; nothing here is typed in.",
-  "lecture": "anat-1__EQQLej9EoTY",
-  "video": "EQQLej9EoTY",
-  "start": 2736,
-  "end": 2795,
+  "note": "The lecture demo: part of a corpus lecture, played from its YouTube upload, with reference descriptions from the AD4Edu-SFT release spoken at their moments. Descriptions are read by output_id; nothing here is typed in except the one-line summary. The lecture was chosen among the corpus videos whose YouTube page carries no advert placements (checked 2026-12-08).",
+  "lecture": "bio-4__FEh0PRkiRgg",
+  "video": "FEh0PRkiRgg",
+  "start": 1196,
+  "end": 1242,
+  "about": "The lecturer goes through a table of blood vessels, from elastic arteries to veins, and points at the rows while speaking.",
   "cues": [
-    "anat-1__EQQLej9EoTY#0108::gemini-3.1-pro-or",
-    "anat-1__EQQLej9EoTY#0112::gemini-3.1-pro-or",
-    "anat-1__EQQLej9EoTY#0116::gemini-3.1-pro-or"
+    "bio-4__FEh0PRkiRgg#0100::gpt-5.5",
+    "bio-4__FEh0PRkiRgg#0104::gemini-3.1-pro-or",
+    "bio-4__FEh0PRkiRgg#0105::gemini-3.1-pro-or"
   ]
 }

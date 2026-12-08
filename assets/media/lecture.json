@@ -1,40 +1,41 @@
 {
- "video": "EQQLej9EoTY",
- "start": 2736,
- "end": 2795,
- "title": "Anatomy & Physiology Chapter 3 Part D Lecture",
- "author": "Fuzail Majoo",
+ "video": "FEh0PRkiRgg",
+ "start": 1196,
+ "end": 1242,
+ "title": "Human Anatomy Lecture  Ch 20 Blood Vessels Pt 1",
+ "author": "Rita Marcon (Dr. Marcon)",
+ "about": "The lecturer goes through a table of blood vessels, from elastic arteries to veins, and points at the rows while speaking.",
  "voice": "af_heart",
  "cues": [
   {
-   "id": "780c66d387cf2c88",
-   "at": 2742.0,
-   "type": "table",
-   "text": "A table maps mRNA codons to amino acids, organized in a grid by the first letter on the left, second on top, and third on the right.",
-   "writer": "Gemini 3.1 Pro",
-   "said": "it helps protect against transcription errors So over here this is when we're talking about these codes and how they translate into these amino acids this is what we're talking about This table it helps students learn which amino acid the codons in the mRNA what the amino acids that they code for So for example I'm just going to pick three letters at random If on the mRNA you found A C A Okay I'm going to say Let's see what that codes for So the way that you use it is this This over here you use the first letters I said A C A So here's A Then I said C So C is over here So now we have A C over here The final letter I said was A So A C A you're going to see A is",
-   "audio": "assets/media/lecture/780c66d387cf2c88.mp3",
-   "seconds": 9.26
+   "id": "21e223350a13feb5",
+   "at": 1202.0,
+   "type": "pointing",
+   "text": "Relative tissue makeup is divided into endothelium, elastic tissues, smooth muscles, and fibrous collagenous tissues; rows shown are elastic artery and muscular artery.",
+   "writer": "GPT-5.5",
+   "said": "table to study So here we see elastic arteries the largest of the the arteries and then going down to the muscular artery and the different characteristics of the two and then we have arterioles and",
+   "audio": "assets/media/lecture/21e223350a13feb5.mp3",
+   "seconds": 11.48
   },
   {
-   "id": "0c30bef01516eee6",
-   "at": 2774.0,
+   "id": "d9c102258777eb03",
+   "at": 1216.0,
    "type": "pointing",
-   "text": "In the codon table, the row for first letter A, then the column for second letter C.",
+   "text": "The venule has a diameter of 20.0 micrometers and a wall thickness of 1.0 micrometer.",
    "writer": "Gemini 3.1 Pro",
-   "said": "Let's see what that codes for So the way that you use it is this This over here you use the first letters I said A C A So here's A Then I said C",
-   "audio": "assets/media/lecture/0c30bef01516eee6.mp3",
-   "seconds": 4.95
+   "said": "then we all have the the venules the smallest of the veins and the smallest one we talked about was post capillary venule receiving deoxygenated blood from the capillary bed which will then feed into veins so we can see distinct differences of the tissue makeup between veins",
+   "audio": "assets/media/lecture/d9c102258777eb03.mp3",
+   "seconds": 6.95
   },
   {
-   "id": "c9eb30cb4297a4e4",
-   "at": 2787.0,
+   "id": "719cf0b5db7d3538",
+   "at": 1233.0,
    "type": "pointing",
-   "text": "The A C A codon for Threonine.",
+   "text": "The vein's relative tissue makeup shows prominent smooth muscle and fibrous tissues.",
    "writer": "Gemini 3.1 Pro",
-   "said": "letter I said was A So A C A you're going to see A is over here So",
-   "audio": "assets/media/lecture/c9eb30cb4297a4e4.mp3",
-   "seconds": 1.86
+   "said": "veins so we can see distinct differences of the tissue makeup between veins and arteries so make sure you study this table to kind of get an idea of the different",
+   "audio": "assets/media/lecture/719cf0b5db7d3538.mp3",
+   "seconds": 4.78
   }
  ]
 }
