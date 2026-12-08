@@ -9,8 +9,6 @@ Computational Linguistics, University of Zurich. Preprint on arXiv.
 - Rating tool: https://github.com/psychias/blv_annotation_tool
 - Lecture player: https://github.com/psychias/blv_mediaplayer
 
-The source of the project page is on the `gh-pages` branch, which has its own README.
-
 ## Paper findings
 
 Audio description guidelines, metrics and datasets were written for film and television. In a
