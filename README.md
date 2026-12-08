@@ -1,12 +1,69 @@
-# ad_for_edu
+# AD4Edu: Benchmarking University Lecture Audio Description across Accessibility Standards, Metrics, and Learner Preferences
 
-Audio description for slide-based lecture recordings: detection of the moments that need
-describing, generation of candidate descriptions, preference data, post-training, and a
-rule-level evaluation metric.
+Code for the paper of the same name, by Stylianos Psychias and Yingqiang Gao, Department of
+Computational Linguistics, University of Zurich. Preprint on arXiv.
 
-Project page, with demos you can hear and try: <https://psychias.github.io/ad_for_edu/>.
-Paper: [arXiv 2610.17042](https://arxiv.org/abs/2610.17042). The page's source is on the
-`gh-pages` branch, which has its own README.
+- Project page, with demos you can hear and try: https://psychias.github.io/ad_for_edu/
+- Paper: https://arxiv.org/abs/2610.17042
+- Data and models: https://huggingface.co/datasets/Hermeneia/AD4Edu
+- Rating tool: https://github.com/psychias/blv_annotation_tool
+- Lecture player: https://github.com/psychias/blv_mediaplayer
+
+The source of the project page is on the `gh-pages` branch, which has its own README.
+
+## Paper findings
+
+Audio description guidelines, metrics and datasets were written for film and television. In a
+lecture a description has to fit a short pause, add to what the lecturer says, and name what
+the lecturer points at. The paper consolidates professional guidance into a 45-rule standard,
+builds a benchmark of lecture moments, scores descriptions against the standard, and compares
+those scores with the preferences of four blind and low-vision raters.
+
+### Benchmark
+
+| | |
+|---|---|
+| Lecture recordings | 66 from ten lecture series in six subjects, 59.7 hours |
+| Pedagogical moments | 2,951 |
+| Reference decisions by three models | 6,868, including 3,070 descriptions across 1,574 moments |
+| Preference pairs after quality checks | 3,540 (2,501 natural, 1,039 controlled) |
+| Pairs rated by four blind and low-vision raters | 400 (1,600 judgments) |
+
+The available pauses are short: the median pause after a moment is 0.5 s.
+
+### Metric validity
+
+On the 250 controlled pairs, which differ in exactly one rule category, the share of pairs
+each scorer decides and its accuracy on them:
+
+| Scorer | Pairs decided | Correct on decided pairs |
+|---|---|---|
+| chrF against the references | 98% | 61.2% |
+| AD4Edu-Eval, mechanical mode | 60% | 72.2% |
+| AD4Edu-Eval, local mode | 100% | 63.6% |
+| LLM-AD-Eval | 33% | 84.3% |
+| AD4Edu-Eval, rubric mode | 72% | 88.3% |
+| Rubric, full cascade | 99% | 85.4% |
+
+The rubric is the only scorer that significantly outperforms chrF. These accuracies are an
+upper bound, since the controlled defects follow the rubric's own categories.
+
+### Post-training
+
+Direct preference optimization did not improve on supervised fine-tuning. Mechanical-mode
+compliance fell below the fine-tuned model on all nine rows, and so did chrF. Without
+fine-tuning, zero-shot Qwen3-VL-8B reaches a mechanical-mode compliance of 0.553, close to a
+baseline that reads the slide title aloud (0.532).
+
+### Blind and low-vision preferences
+
+The rubric's category scores agree with the raters on 89.1% of the decided deixis labels and
+on 16.5% of the decided length labels. On length, each rater chose the longer description,
+the one the standard penalizes, on 67 to 90% of the pairs they decided. The raters heard each
+description on its own, not inside the lecture. Their agreement with each other is low
+(Krippendorff's alpha 0.14), so the findings on preference are hypotheses.
+
+## About this repository
 
 A recorded lecture gives a blind or low-vision student the lecturer's speech but not the
 slides, so a deictic reference such as "as you can see here" has no referent. An audio
@@ -315,6 +372,20 @@ Raters are study participants. Reports identify them as R1, R2 and so on, and th
 rater-agreement commands reject a label file whose name is not a pseudonym; `--raters`
 supplies pseudonyms explicitly. Names, ages and fields of study are not published, and the
 ignore rules match by filename rather than by location.
+
+## Citation
+
+```bibtex
+@misc{psychias2026ad4edu,
+  title         = {{AD4Edu}: Benchmarking University Lecture Audio Description across Accessibility Standards, Metrics, and Learner Preferences},
+  author        = {Psychias, Stylianos and Gao, Yingqiang},
+  year          = {2026},
+  eprint        = {2610.17042},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2610.17042}
+}
+```
 
 ## Licence
 
