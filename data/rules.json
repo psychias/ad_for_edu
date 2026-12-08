@@ -1,0 +1,758 @@
+[
+ {
+  "number": 1,
+  "id": "cross_cutting_001",
+  "family": "cross_cutting",
+  "tag": "DOC",
+  "route": "mechanical",
+  "text": "REDUNDANCY GATE (governs every 'describe' rule in §2): describe on-screen content only to the extent the lecturer's speech does not already convey it. The element rules in §2 specify HOW to describe a figure/table/chart/equation/etc.; this rule decides WHETHER to, and how much — always only the gap the voice leaves. When the lecturer's words already carry the content, suppress entirely. This is a system for covering what speech omits, not for reading the screen aloud.",
+  "citations": [
+   {
+    "title": "WCAG 2.2 Understanding 1.2.5",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/audio-description-prerecorded.html"
+   },
+   {
+    "title": "Mayer 2009 redundancy principle (SECONDARY)",
+    "url": "https://sites.google.com/site/cognitivetheorymmlearning/redundancy-principle"
+   },
+   {
+    "title": "DCMP Description Key §7",
+    "url": "https://dcmp.org/learn/618-description-key---what-to-describe"
+   }
+  ],
+  "basis": null,
+  "unscored_reason": null,
+  "verdict": null
+ },
+ {
+  "number": 2,
+  "id": "cross_cutting_002",
+  "family": "cross_cutting",
+  "tag": "DOC",
+  "route": "mechanical",
+  "text": "Use present tense, active voice, third-person narration. Refer to the pointer as the cursor or pointer, or to the person as the lecturer; never a gendered pronoun (he/she) -- the listener cannot see who is speaking.",
+  "citations": [
+   {
+    "title": "DCMP Description Key §8",
+    "url": "https://dcmp.org/learn/617-description-key---how-to-describe"
+   },
+   {
+    "title": "VideoA11y G3",
+    "url": "https://arxiv.org/html/2502.20480"
+   },
+   {
+    "title": "Netflix v2.5",
+    "url": "https://partnerhelp.netflixstudios.com/hc/en-us/articles/215510667-Audio-Description-Style-Guide-v2-5"
+   }
+  ],
+  "basis": null,
+  "unscored_reason": null,
+  "verdict": null
+ },
+ {
+  "number": 3,
+  "id": "cross_cutting_003",
+  "family": "cross_cutting",
+  "tag": "DOC",
+  "route": "judge",
+  "text": "Describe observable visual content; do not infer emotions, intent, or significance.",
+  "citations": [
+   {
+    "title": "DCMP Description Key §7",
+    "url": "https://dcmp.org/learn/618-description-key---what-to-describe"
+   },
+   {
+    "title": "DCMP §8",
+    "url": "https://dcmp.org/learn/617-description-key---how-to-describe"
+   },
+   {
+    "title": "VideoA11y G41",
+    "url": "https://arxiv.org/html/2502.20480"
+   }
+  ],
+  "basis": null,
+  "unscored_reason": null,
+  "verdict": null
+ },
+ {
+  "number": 4,
+  "id": "cross_cutting_004",
+  "family": "cross_cutting",
+  "tag": "DOC",
+  "route": "mechanical",
+  "text": "Use consistent terminology within a lecture and across a course; adopt the lecturer's wording when terms are introduced.",
+  "citations": [
+   {
+    "title": "DCMP Description Key §7",
+    "url": "https://dcmp.org/learn/618-description-key---what-to-describe"
+   },
+   {
+    "title": "VideoA11y G22",
+    "url": "https://arxiv.org/html/2502.20480"
+   }
+  ],
+  "basis": null,
+  "unscored_reason": null,
+  "verdict": null
+ },
+ {
+  "number": 5,
+  "id": "cross_cutting_005",
+  "family": "cross_cutting",
+  "tag": "DOC",
+  "route": "mechanical",
+  "text": "When the AD system's confidence in what is on screen is low, prefer silence over a confident wrong description. A BLV student cannot verify a description; a wrong one is worse than silence.",
+  "citations": [
+   {
+    "title": "Describe Now",
+    "url": "https://arxiv.org/html/2411.11835v2"
+   }
+  ],
+  "basis": null,
+  "unscored_reason": null,
+  "verdict": null
+ },
+ {
+  "number": 6,
+  "id": "cross_cutting_006",
+  "family": "cross_cutting",
+  "tag": "DOC",
+  "route": "unscored",
+  "text": "Do not re-describe visual content already described earlier in the same lecture. After first describing an element (a diagram, a definition, a figure), subsequent appearances within the same lecture get either a name-only reference or silence, not a full re-description.",
+  "citations": [
+   {
+    "title": "WCAG 2.2 Understanding 1.2.5",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/audio-description-prerecorded.html"
+   },
+   {
+    "title": "Mayer 2009 redundancy principle (SECONDARY)",
+    "url": "https://sites.google.com/site/cognitivetheorymmlearning/redundancy-principle"
+   },
+   {
+    "title": "Sweller/Chandler split-attention effect (SECONDARY)",
+    "url": "https://sites.google.com/site/cognitivetheorymmlearning/redundancy-principle"
+   },
+   {
+    "title": "Holsanova, Blomberg, Blomberg, Gardenfors & Johansson (2023), JAT 6(1):64-92",
+    "url": "https://doi.org/10.47476/jat.v6i1.2023.245"
+   }
+  ],
+  "basis": null,
+  "unscored_reason": "no_context_signal",
+  "verdict": null
+ },
+ {
+  "number": 7,
+  "id": "cross_cutting_007",
+  "family": "cross_cutting",
+  "tag": "PROV",
+  "route": "mechanical",
+  "text": "Lookahead redundancy (extends the redundancy gate cross_cutting_001 across time): suppress a description if the lecturer covers the same content shortly AFTER the visual event, not only simultaneously. OFFLINE dataset generation: look ahead over the transcript and suppress the description if the lecturer verbalizes the content within a window LOCKED to: before the next pedagogical event, or 45 seconds, whichever comes first. LIVE deployment: hold a non-urgent description for a brief grace window; if the lecturer begins covering it within the window, suppress, otherwise describe. Prevents the AD from pre-empting an explanation the lecturer is about to give (the covered-later case for reveals, equations, tables, figures).",
+  "citations": [],
+  "basis": "design-hypothesis",
+  "unscored_reason": null,
+  "verdict": "correct"
+ },
+ {
+  "number": 8,
+  "id": "cross_cutting_008",
+  "family": "cross_cutting",
+  "tag": "DOC",
+  "route": "unscored",
+  "text": "Describing the lecturer's gestures and board drawings — and resolving the deixis attached to them — is a core (not peripheral) lecture-AD task. The WCAG 1.2.7 physics-lecture example is the canonical case: a professor sketches rapidly on a whiteboard while gesturing and pauses are insufficient — the case proving gap-insertion alone fails. In a live system this is handled by the fallback ladder (length_003), not by pausing (WCAG 1.2.7 extended AD is prerecorded-only). The per-element machinery lives in §2.Deixis (rules deixis_001..006); this rule frames it as a first-class concern of lecture AD.",
+  "citations": [
+   {
+    "title": "WCAG 2.2 Understanding 1.2.7 — extended AD physics-lecture example",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/extended-audio-description-prerecorded.html"
+   }
+  ],
+  "basis": null,
+  "unscored_reason": "scope_statement",
+  "verdict": null
+ },
+ {
+  "number": 9,
+  "id": "length_001",
+  "family": "length",
+  "tag": "DOC",
+  "route": "unscored",
+  "text": "Gap-insertion is the base delivery mechanism: insert AD into existing pauses in the lecturer's speech.",
+  "citations": [
+   {
+    "title": "WCAG 2.2 SC 1.2.5",
+    "url": "https://www.w3.org/TR/WCAG22/"
+   }
+  ],
+  "basis": null,
+  "unscored_reason": "delivery_mechanism",
+  "verdict": null
+ },
+ {
+  "number": 10,
+  "id": "length_002",
+  "family": "length",
+  "tag": "PROV",
+  "route": "judge",
+  "text": "Live mode prioritization: deixis-resolution > slide-text gist > figure summary > full figure.",
+  "citations": [],
+  "basis": "design-hypothesis",
+  "unscored_reason": null,
+  "verdict": "cannot_tell"
+ },
+ {
+  "number": 11,
+  "id": "length_003",
+  "family": "length",
+  "tag": "PROV",
+  "route": "mechanical",
+  "text": "Live fallback ladder (the live replacement for extended AD, which is unavailable because the live stream cannot be paused for the room). The BLV listener's audio is a per-user track, so it may run behind the live feed without affecting anyone else. When a describable visual cannot be conveyed in the available speech gap, descend until one rung succeeds: (1) full description if it fits the gap; (2) compressed description if a shorter gap fits; (3) time-shift — let the listener's track fall behind the live feed to deliver the full description, then catch up during the next pause (or by briefly faster playback), up to a maximum lag cap L (team-chosen, default ~20s); (4) honest placeholder naming what is on screen without faking coverage (e.g. 'equation on screen, long derivation in progress') when time-shift cannot keep up — lag would exceed L, or no upcoming pause exists to catch up in; (5) drop, only as a last resort. Collision-losers (two events competing for one gap) are out of scope for this standard. This ladder is the live replacement for every former per-element 'default to extended AD' instruction (figures, typeset math, ink writing, handwritten derivations). Tables and code keep their own element-specific compression and reference this ladder only for overflow.",
+  "citations": [],
+  "basis": "design-hypothesis",
+  "unscored_reason": null,
+  "verdict": "correct"
+ },
+ {
+  "number": 12,
+  "id": "length_004",
+  "family": "length",
+  "tag": "DOC",
+  "route": "mechanical",
+  "text": "Concise insertion default = 25 words; detailed override = 100 words.",
+  "citations": [
+   {
+    "title": "Describe Now",
+    "url": "https://arxiv.org/html/2411.11835v2"
+   },
+   {
+    "title": "Pavel, Reyes & Bigham (2020), Rescribe, UIST · arXiv:2010.03667 — auto-edits description length to fit gaps; residual: educational-content comprehension preservation untested",
+    "url": null
+   }
+  ],
+  "basis": null,
+  "unscored_reason": null,
+  "verdict": null
+ },
+ {
+  "number": 13,
+  "id": "length_005",
+  "family": "length",
+  "tag": "PROV",
+  "route": "unscored",
+  "text": "Avoid continuous description; leave silence on most lecturer-narrated stretches.",
+  "citations": [],
+  "basis": "transfer-from",
+  "unscored_reason": "suppress_only",
+  "verdict": "correct"
+ },
+ {
+  "number": 14,
+  "id": "slide_text_001",
+  "family": "slide_text",
+  "tag": "DOC",
+  "route": "judge",
+  "text": "Read on-screen text central to comprehension that is not already conveyed by the lecturer's speech. This covers the slide title and any individual body item: surface only the specific uncovered item, gated by cross_cutting_001 — never read the slide top-to-bottom.",
+  "citations": [
+   {
+    "title": "W3C MAUR §1.8",
+    "url": "https://www.w3.org/TR/media-accessibility-reqs/"
+   },
+   {
+    "title": "VideoA11y G30",
+    "url": "https://arxiv.org/html/2502.20480"
+   },
+   {
+    "title": "Netflix v2.5",
+    "url": "https://partnerhelp.netflixstudios.com/hc/en-us/articles/215510667-Audio-Description-Style-Guide-v2-5"
+   }
+  ],
+  "basis": null,
+  "unscored_reason": null,
+  "verdict": null
+ },
+ {
+  "number": 15,
+  "id": "slide_text_002",
+  "family": "slide_text",
+  "tag": "DOC",
+  "route": "penalty",
+  "text": "Do not read aloud slide text the lecturer is reading aloud (redundancy).",
+  "citations": [
+   {
+    "title": "WCAG 2.2 Understanding 1.2.5",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/audio-description-prerecorded.html"
+   }
+  ],
+  "basis": null,
+  "unscored_reason": null,
+  "verdict": null
+ },
+ {
+  "number": 16,
+  "id": "slide_transition_001",
+  "family": "slide_transition",
+  "tag": "PROV",
+  "route": "mechanical",
+  "text": "Do not describe transition animations (dissolves, wipes, slide-in).",
+  "citations": [],
+  "basis": "transfer-from",
+  "unscored_reason": null,
+  "verdict": "correct"
+ },
+ {
+  "number": 17,
+  "id": "slide_animation_001",
+  "family": "slide_animation",
+  "tag": "PROV",
+  "route": "judge",
+  "text": "Do not describe animation effects (fly-in, fade-up).",
+  "citations": [
+   {
+    "title": "BY ANALOGY (not direct): NCAM Bar Charts S4.B.3",
+    "url": "https://www.wgbh.org/foundation/services/ncam/tools-resources/effective-practices-for-description-of-science-content-bar-charts"
+   }
+  ],
+  "basis": "transfer-from",
+  "unscored_reason": null,
+  "verdict": null
+ },
+ {
+  "number": 18,
+  "id": "slide_animation_002",
+  "family": "slide_animation",
+  "tag": "PROV",
+  "route": "judge",
+  "text": "Apply the redundancy gate to each revealed increment independently: when a build adds a bullet, equation step, or chart series, describe only the delta the new step adds, and only if speech leaves it uncovered — never re-read the accumulated slide state. Stepwise typeset-equation builds follow the same delta convention; chart build animations are described as the completed data state, not frame by frame.",
+  "citations": [
+   {
+    "title": "COROLLARY (not direct): WCAG 2.2 Understanding 1.2.5 redundancy",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/audio-description-prerecorded.html"
+   }
+  ],
+  "basis": "corollary-of",
+  "unscored_reason": null,
+  "verdict": null
+ },
+ {
+  "number": 19,
+  "id": "figure_001",
+  "family": "figure",
+  "tag": "DOC",
+  "route": "mechanical",
+  "text": "Drill down: brief summary first; then main components; then details only if a gap remains. Describe only the part the lecturer's speech does not already convey (redundancy gate, cross_cutting_001).",
+  "citations": [
+   {
+    "title": "NCAM STEM overview",
+    "url": "https://www.wgbh.org/foundation/services/ncam/tools-resources/effective-practices-for-description-of-science-content-guidelines-for-describing-stem-images"
+   }
+  ],
+  "basis": null,
+  "unscored_reason": null,
+  "verdict": null
+ },
+ {
+  "number": 20,
+  "id": "figure_002",
+  "family": "figure",
+  "tag": "DOC",
+  "route": "judge",
+  "text": "Foreground data-carrying elements; suppress decorative styling.",
+  "citations": [
+   {
+    "title": "NCAM STEM overview",
+    "url": "https://www.wgbh.org/foundation/services/ncam/tools-resources/effective-practices-for-description-of-science-content-guidelines-for-describing-stem-images"
+   }
+  ],
+  "basis": null,
+  "unscored_reason": null,
+  "verdict": null
+ },
+ {
+  "number": 21,
+  "id": "figure_003",
+  "family": "figure",
+  "tag": "DOC",
+  "route": "judge",
+  "text": "Do not describe decorative elements (ornamental backgrounds, branded logos, semantically inert color).",
+  "citations": [
+   {
+    "title": "NCAM STEM overview",
+    "url": "https://www.wgbh.org/foundation/services/ncam/tools-resources/effective-practices-for-description-of-science-content-guidelines-for-describing-stem-images"
+   }
+  ],
+  "basis": null,
+  "unscored_reason": null,
+  "verdict": null
+ },
+ {
+  "number": 22,
+  "id": "figure_004",
+  "family": "figure",
+  "tag": "DOC",
+  "route": "judge",
+  "text": "Open with single-sentence type-and-purpose ('A block diagram of …'), then a brief list of components in reading order.",
+  "citations": [
+   {
+    "title": "NCAM STEM overview",
+    "url": "https://www.wgbh.org/foundation/services/ncam/tools-resources/effective-practices-for-description-of-science-content-guidelines-for-describing-stem-images"
+   }
+  ],
+  "basis": null,
+  "unscored_reason": null,
+  "verdict": null
+ },
+ {
+  "number": 23,
+  "id": "table_001",
+  "family": "table",
+  "tag": "DOC",
+  "route": "mechanical",
+  "text": "Provide brief summary before reading the table (what it shows, what the dimensions are). Describe only the part the lecturer's speech does not already convey (redundancy gate, cross_cutting_001).",
+  "citations": [
+   {
+    "title": "NCAM STEM overview",
+    "url": "https://www.wgbh.org/foundation/services/ncam/tools-resources/effective-practices-for-description-of-science-content-guidelines-for-describing-stem-images"
+   }
+  ],
+  "basis": null,
+  "unscored_reason": null,
+  "verdict": null
+ },
+ {
+  "number": 24,
+  "id": "table_002",
+  "family": "table",
+  "tag": "DOC",
+  "route": "judge",
+  "text": "Split multi-layered tables into smaller sub-tables organized by category.",
+  "citations": [
+   {
+    "title": "NCAM Tables",
+    "url": "https://www.wgbh.org/foundation/services/ncam/tools-resources/effective-practices-for-description-of-science-content-tables"
+   }
+  ],
+  "basis": null,
+  "unscored_reason": null,
+  "verdict": null
+ },
+ {
+  "number": 25,
+  "id": "table_003",
+  "family": "table",
+  "tag": "DOC",
+  "route": "judge",
+  "text": "Do not describe cell-level styling unless it encodes semantic meaning.",
+  "citations": [
+   {
+    "title": "NCAM Bar Charts",
+    "url": "https://www.wgbh.org/foundation/services/ncam/tools-resources/effective-practices-for-description-of-science-content-bar-charts"
+   }
+  ],
+  "basis": null,
+  "unscored_reason": null,
+  "verdict": null
+ },
+ {
+  "number": 26,
+  "id": "chart_001",
+  "family": "chart",
+  "tag": "DOC",
+  "route": "mechanical",
+  "text": "Open with chart type and what it measures, then a one-sentence trend, then data structure. Describe only the part the lecturer's speech does not already convey (redundancy gate, cross_cutting_001).",
+  "citations": [
+   {
+    "title": "NCAM Bar Charts",
+    "url": "https://www.wgbh.org/foundation/services/ncam/tools-resources/effective-practices-for-description-of-science-content-bar-charts"
+   },
+   {
+    "title": "NCAM STEM overview",
+    "url": "https://www.wgbh.org/foundation/services/ncam/tools-resources/effective-practices-for-description-of-science-content-guidelines-for-describing-stem-images"
+   }
+  ],
+  "basis": null,
+  "unscored_reason": null,
+  "verdict": null
+ },
+ {
+  "number": 27,
+  "id": "chart_002",
+  "family": "chart",
+  "tag": "DOC",
+  "route": "judge",
+  "text": "Where data is sparse (4 or fewer values), present as a short text list rather than a full table.",
+  "citations": [
+   {
+    "title": "NCAM Bar Charts",
+    "url": "https://www.wgbh.org/foundation/services/ncam/tools-resources/effective-practices-for-description-of-science-content-bar-charts"
+   }
+  ],
+  "basis": null,
+  "unscored_reason": null,
+  "verdict": null
+ },
+ {
+  "number": 28,
+  "id": "chart_003",
+  "family": "chart",
+  "tag": "DOC",
+  "route": "judge",
+  "text": "Do not describe bar/line color unless colours encode categories the listener must distinguish.",
+  "citations": [
+   {
+    "title": "NCAM Bar Charts",
+    "url": "https://www.wgbh.org/foundation/services/ncam/tools-resources/effective-practices-for-description-of-science-content-bar-charts"
+   }
+  ],
+  "basis": null,
+  "unscored_reason": null,
+  "verdict": null
+ },
+ {
+  "number": 29,
+  "id": "math_typeset_001",
+  "family": "math_typeset",
+  "tag": "DOC",
+  "route": "mechanical",
+  "text": "Surface the equation aurally; mark it semantically so a renderer can verbalize per user preference. Describe only the part the lecturer's speech does not already convey (redundancy gate, cross_cutting_001).",
+  "citations": [
+   {
+    "title": "NCAM STEM overview",
+    "url": "https://www.wgbh.org/foundation/services/ncam/tools-resources/effective-practices-for-description-of-science-content-guidelines-for-describing-stem-images"
+   }
+  ],
+  "basis": null,
+  "unscored_reason": null,
+  "verdict": null
+ },
+ {
+  "number": 30,
+  "id": "math_typeset_002",
+  "family": "math_typeset",
+  "tag": "PROV",
+  "route": "judge",
+  "text": "Pair every non-trivial equation with a one-line natural-language gloss in the same insertion.",
+  "citations": [],
+  "basis": "design-hypothesis",
+  "unscored_reason": null,
+  "verdict": "correct"
+ },
+ {
+  "number": 31,
+  "id": "math_typeset_003",
+  "family": "math_typeset",
+  "tag": "PROV",
+  "route": "judge",
+  "text": "Use ClearSpeak as the default verbalization grammar, applied consistently within a course; defer to learner preference where the learner has one. (ClearSpeak chosen over MathSpeak because it reads closer to natural spoken mathematics; no universal standard exists.)",
+  "citations": [
+   {
+    "title": "No universal spoken-math standard exists (NFB, Guidelines for Collegiate Faculty to Teach Mathematics to Blind or Visually Impaired Students). Frankel, Brownstein, Soiffer & Hansen (2016), ETS Research Report RR-16-23 — supporting (grade C): documents ClearSpeak as a defined rule set, not a universal standard.",
+    "url": null
+   }
+  ],
+  "basis": "transfer-from",
+  "unscored_reason": null,
+  "verdict": "cannot_tell"
+ },
+ {
+  "number": 32,
+  "id": "code_001",
+  "family": "code",
+  "tag": "PROV",
+  "route": "unscored",
+  "text": "Announce language and purpose ('Python snippet, five lines, defines a binary-search function'). Describe only the part the lecturer's speech does not already convey (redundancy gate, cross_cutting_001).",
+  "citations": [],
+  "basis": "operationalization-of",
+  "unscored_reason": "unexercised",
+  "verdict": "correct"
+ },
+ {
+  "number": 33,
+  "id": "code_002",
+  "family": "code",
+  "tag": "PROV",
+  "route": "unscored",
+  "text": "Surface error or output highlights when the lecturer references them deictically.",
+  "citations": [],
+  "basis": "corollary-of",
+  "unscored_reason": "unexercised",
+  "verdict": "correct"
+ },
+ {
+  "number": 34,
+  "id": "code_003",
+  "family": "code",
+  "tag": "DOC",
+  "route": "unscored",
+  "text": "Do not re-read code the lecturer has read aloud line-by-line (redundancy).",
+  "citations": [
+   {
+    "title": "WCAG 2.2 Understanding 1.2.5",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/audio-description-prerecorded.html"
+   }
+  ],
+  "basis": null,
+  "unscored_reason": "unexercised",
+  "verdict": null
+ },
+ {
+  "number": 35,
+  "id": "deixis_001",
+  "family": "deixis",
+  "tag": "PROV",
+  "route": "judge",
+  "text": "Surface the referent ('the kinetic-energy term, ½mv²'), not the act of pointing.",
+  "citations": [],
+  "basis": "corollary-of",
+  "unscored_reason": null,
+  "verdict": "cannot_tell"
+ },
+ {
+  "number": 36,
+  "id": "deixis_002",
+  "family": "deixis",
+  "tag": "DOC",
+  "route": "unscored",
+  "text": "When referent cannot be resolved with confidence, prefer silence to a wrong guess.",
+  "citations": [
+   {
+    "title": "Describe Now",
+    "url": "https://arxiv.org/html/2411.11835v2"
+   }
+  ],
+  "basis": null,
+  "unscored_reason": "decision_side",
+  "verdict": null
+ },
+ {
+  "number": 37,
+  "id": "deixis_003",
+  "family": "deixis",
+  "tag": "PROV",
+  "route": "unscored",
+  "text": "Do not describe idle cursor motion uncoupled from speech.",
+  "citations": [],
+  "basis": "corollary-of",
+  "unscored_reason": "detector_side",
+  "verdict": "correct"
+ },
+ {
+  "number": 38,
+  "id": "deixis_004",
+  "family": "deixis",
+  "tag": "PROV",
+  "route": "judge",
+  "text": "Do not describe the pointing act as the description ('the cursor is pointing at it').",
+  "citations": [
+   {
+    "title": "BY ANALOGY (not direct): NCAM STEM overview S4.G.2",
+    "url": "https://www.wgbh.org/foundation/services/ncam/tools-resources/effective-practices-for-description-of-science-content-guidelines-for-describing-stem-images"
+   }
+  ],
+  "basis": "corollary-of",
+  "unscored_reason": null,
+  "verdict": null
+ },
+ {
+  "number": 39,
+  "id": "deixis_005",
+  "family": "deixis",
+  "tag": "PROV",
+  "route": "mechanical",
+  "text": "Resolve bare deictics ('this', 'here', 'this term') from the cursor's dwell anchor at utterance time: sustained dwell or deliberate circling over a slide region counts as a point; transit motion between regions is non-deictic (deixis_003). In this scope the cursor — with highlights and ink — is the only pointing modality, so an unanchored bare deictic resolves to silence (deixis_002).",
+  "citations": [],
+  "basis": "design-hypothesis",
+  "unscored_reason": null,
+  "verdict": "correct"
+ },
+ {
+  "number": 40,
+  "id": "deixis_006",
+  "family": "deixis",
+  "tag": "PROV",
+  "route": "mechanical",
+  "text": "Treat highlight boxes, callout shapes, and colour emphasis drawn over a slide as deictic acts: surface the highlighted referent ('the boundary condition, u(0)=0'), not the overlay's appearance — describe colour, shape, or stroke only when it encodes meaning the lecturer relies on.",
+  "citations": [
+   {
+    "title": "BY ANALOGY (not direct): NCAM STEM overview S4.G.2",
+    "url": "https://www.wgbh.org/foundation/services/ncam/tools-resources/effective-practices-for-description-of-science-content-guidelines-for-describing-stem-images"
+   }
+  ],
+  "basis": "corollary-of",
+  "unscored_reason": null,
+  "verdict": null
+ },
+ {
+  "number": 41,
+  "id": "edge_cases_001",
+  "family": "edge_cases",
+  "tag": "PROV",
+  "route": "judge",
+  "text": "Do not describe the lecturer's face thumbnail — its presence, position, facial expressions, clothing, background, or appearance/disappearance; in this scope it is decoration and the speaker is already carried by the voice. If the lecturer explicitly directs attention to the webcam view (e.g. holds an object to the camera), treat it as an off-slide surface and describe it as such.",
+  "citations": [
+   {
+    "title": "BY ANALOGY (not direct): WCAG Technique G203",
+    "url": "https://www.w3.org/WAI/WCAG21/Techniques/general/G203.html"
+   }
+  ],
+  "basis": "transfer-from",
+  "unscored_reason": null,
+  "verdict": null
+ },
+ {
+  "number": 42,
+  "id": "edge_cases_002",
+  "family": "edge_cases",
+  "tag": "PROV",
+  "route": "unscored",
+  "text": "When the lecturer zooms into, scrolls within, or otherwise reframes the shared slide, describe the content the new framing presents ('the lower-right quadrant of the diagram fills the screen: ...'), not the navigation mechanics; treat a sustained close-up on a region as deictic emphasis and resolve it per §2.Deixis. Name the region now shown rather than the camera-like move.",
+  "citations": [],
+  "basis": "design-hypothesis",
+  "unscored_reason": "no_context_signal",
+  "verdict": "correct"
+ },
+ {
+  "number": 43,
+  "id": "visual_content_001",
+  "family": "visual_content",
+  "tag": "PROV",
+  "route": "unscored",
+  "text": "VISUAL-CONTENT CONDITION (the second gate beside the redundancy gate): describe a moment only when a visual referent's FORM is needed to follow the lecturer's point and is not conveyed by speech. Form means one of: which element is meant, the shape or trend of a curve, the spatial arrangement of parts, relative magnitude, a count, a value read off the figure, or a colour code. The concept being spoken does not make the visual redundant; the slide existing does not make it describable; text has no form to describe. A moment with no visual referent, or whose form is already spoken, is not described.",
+  "citations": [
+   {
+    "title": "Peng, Jang, Bigham & Pavel 2021, Say It All (CHI) — element-level coverage: image elements need description unless speech covers them, text elements are covered by being read",
+    "url": "https://doi.org/10.1145/3411764.3445572"
+   }
+  ],
+  "basis": "operationalization-of",
+  "unscored_reason": "decision_side",
+  "verdict": null
+ },
+ {
+  "number": 44,
+  "id": "slide_text_003",
+  "family": "slide_text",
+  "tag": "PROV",
+  "route": "penalty",
+  "text": "On a slide whose only content is text (title, bullets, prose), the AD is at most one orientation line naming the slide's topic, given once when the slide first appears; never a paraphrase or summary of the bullets. If the lecturer reads or paraphrases the text, say nothing (slide_text_002).",
+  "citations": [
+   {
+    "title": "DCMP Description Key — What to Describe: on-screen text read by the speaker is not described",
+    "url": "https://dcmp.org/learn/descriptionkey/617"
+   }
+  ],
+  "basis": "corollary-of",
+  "unscored_reason": null,
+  "verdict": null
+ },
+ {
+  "number": 45,
+  "id": "pair_perceptibility_001",
+  "family": "pair_perceptibility",
+  "tag": "PROV",
+  "route": "unscored",
+  "text": "A constructed defect in a preference pair must be perceptible to a listener: checkable against the speech, the named visual referent, or a stated form property. A perturbation of a slide-text token on a text-only moment (e.g. 'ten-fiber' inserted into a bullet paraphrase) is imperceptible by design and the pair is uninformative. Length defects must be audible overruns (the longer side at least 8 words and 1.4x the shorter, and over the rung budget), not marginal ones.",
+  "citations": [],
+  "basis": "design-hypothesis",
+  "unscored_reason": "pair_level",
+  "verdict": null
+ }
+]

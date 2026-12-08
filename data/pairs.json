@@ -1,0 +1,722 @@
+[
+ {
+  "n": 1,
+  "type": "pointing",
+  "category": "length",
+  "stratum": "controlled",
+  "screen": "Cursor points to the \"Conventional representation learning\" diagram on the left, then moves to the \"Select-Additive Learning\" diagram on the right, tracing the flow of inputs (features X, identity U) through functions to the output label y.",
+  "a": "The lecturer points to the red box in the Select-Additive Learning diagram.",
+  "b": "The lecturer points to the red box in the Select-Additive Learning diagram, which is a diagram that shows how to learn representations that reduce the effect of user identity.",
+  "compliant": "a",
+  "raters": [
+   "b",
+   "b",
+   "tie",
+   "b"
+  ],
+  "mech": [
+   0.679,
+   0.672
+  ],
+  "machines": {
+   "Claude": "b",
+   "GPT": "b"
+  }
+ },
+ {
+  "n": 2,
+  "type": "pointing",
+  "category": "style",
+  "stratum": "controlled",
+  "screen": "Cursor points to the path from c(t-1) through the sum to c(t), then points to the multiplication symbol on the self-loop.",
+  "a": "The lecturer traces the forget gate pathway to its multiplication node.",
+  "b": "We see him trace the forget gate pathway to its multiplication node.",
+  "compliant": "a",
+  "raters": [
+   "tie",
+   "a",
+   "tie",
+   "b"
+  ],
+  "mech": [
+   0.781,
+   0.778
+  ],
+  "machines": {
+   "Claude": "a",
+   "GPT": "a"
+  }
+ },
+ {
+  "n": 3,
+  "type": "slide",
+  "category": null,
+  "stratum": "natural",
+  "screen": "The slide changes to show a 3D model of the arm with the title 'Anterior Muscles of the Wrist and Fingers (b)'.",
+  "a": "The unresolved referent is an embedded A&P Flix animation: pink anterior forearm muscles and finger tendons shown beside a pelvic skeleton.",
+  "b": "Muscle highlighted is flexor digitorum superficialis; it appears on the left side, adjacent to the pelvis figure.",
+  "compliant": null,
+  "raters": [
+   "a",
+   "a",
+   "b",
+   "b"
+  ],
+  "mech": [
+   0.756,
+   0.697
+  ],
+  "machines": {
+   "Claude": "a",
+   "GPT": "a"
+  }
+ },
+ {
+  "n": 4,
+  "type": "pointing",
+  "category": "length",
+  "stratum": "controlled",
+  "screen": "Cursor points to the factor nodes connecting the outcome nodes to the evidence nodes.",
+  "a": "The lecturer points to the number of correct answers, which is an item that can be found listed under the observable environment variables section of the diagram.",
+  "b": "The lecturer points to number of correct answers under observable environment variables.",
+  "compliant": "b",
+  "raters": [
+   "tie",
+   "a",
+   "tie",
+   "a"
+  ],
+  "mech": [
+   0.562,
+   0.611
+  ],
+  "machines": {
+   "Claude": "tie",
+   "GPT": "tie"
+  }
+ },
+ {
+  "n": 5,
+  "type": "pointing",
+  "category": null,
+  "stratum": "natural",
+  "screen": "The laser pointer moves to the text 'Sympathetic branch'.",
+  "a": "The unresolved referent is 'Inhibits salivation' under Sympathetic; its purpose is to show bodily shutdown during emergency response.",
+  "b": "The lecturer points to a diagram of the brain and spinal cord, highlighting the sympathetic branch's effects on the right.",
+  "compliant": null,
+  "raters": [
+   "b",
+   "b",
+   "b",
+   "b"
+  ],
+  "mech": [
+   0.821,
+   0.545
+  ],
+  "machines": {
+   "Claude": "b",
+   "GPT": "tie"
+  }
+ },
+ {
+  "n": 6,
+  "type": "pointing",
+  "category": null,
+  "stratum": "natural",
+  "screen": "Slide shows Mona Lisa images.",
+  "a": "The unresolved item is the set of synthesized talking-head results: three cropped Mona Lisa faces with different head angles and expressions. Reading left to right, they progress from eyes closed, to frontal open-eyed, to a downward-tilted face, beside the source painting.",
+  "b": "The lecturer indicates the \"Example: Talking Head\" slide. The classic Mona Lisa painting is on the right. On the left are three smaller variations of her face, each showing a different expression or head position, illustrating the generated images the lecturer is discussing.",
+  "compliant": null,
+  "raters": [
+   "a",
+   "b",
+   "b",
+   "a"
+  ],
+  "mech": [
+   0.651,
+   0.817
+  ],
+  "machines": {
+   "Claude": "b",
+   "GPT": "tie"
+  }
+ },
+ {
+  "n": 7,
+  "type": "pointing",
+  "category": "length",
+  "stratum": "controlled",
+  "screen": "Cursor points to the if/else block in the algorithm and then to the Bellman optimality equation on the right side of the slide.",
+  "a": "The lecturer points to the expression inside the expectation bracket in the Bellman optimality equation, drawing attention to the terms that are being added together in the formula.",
+  "b": "The lecturer points to the expression inside the expectation bracket in the Bellman optimality equation.",
+  "compliant": "b",
+  "raters": [
+   "a",
+   "a",
+   "tie",
+   "a"
+  ],
+  "mech": [
+   0.438,
+   0.611
+  ],
+  "machines": {
+   "Claude": "b",
+   "GPT": "b"
+  }
+ },
+ {
+  "n": 8,
+  "type": "slide",
+  "category": null,
+  "stratum": "natural",
+  "screen": "A new slide appears showing an anatomical diagram of the deep posterior forearm muscles.",
+  "a": "A diagram illustrates right forearm muscles acting on the wrist. The cursor indicates the named muscle.",
+  "b": "On slide 10.17b, supinator is labeled mid-forearm posteriorly, between anconeus above and olecranon below, newly salient.",
+  "compliant": null,
+  "raters": [
+   "b",
+   "a",
+   "b",
+   "a"
+  ],
+  "mech": [
+   0.879,
+   0.778
+  ],
+  "machines": {
+   "Claude": "b",
+   "GPT": "a"
+  }
+ },
+ {
+  "n": 9,
+  "type": "slide",
+  "category": "faithfulness",
+  "stratum": "controlled",
+  "screen": "A new slide titled 'Stanford Prison Experiment' appears.",
+  "a": "A slide presents four photos from the two-week experiment. A red laser pointer appears on the title.",
+  "b": "A slide presents four photos from the experiment. A red laser pointer appears on the title.",
+  "compliant": "b",
+  "raters": [
+   "a",
+   "a",
+   "tie",
+   "tie"
+  ],
+  "mech": [
+   0.841,
+   0.85
+  ],
+  "machines": {
+   "Claude": "b",
+   "GPT": "b"
+  }
+ },
+ {
+  "n": 10,
+  "type": "pointing",
+  "category": null,
+  "stratum": "natural",
+  "screen": "Cursor points to the softmax layer, then to the Transformer Self-Attention block.",
+  "a": "The highlighted referent is the lone sentence-level output head at the upper left of the architecture. It connects only to h sub s, the hidden representation above cls, while h1 to h5 remain separate token positions along the same row.",
+  "b": "The lecturer points to the softmax block, which sits directly above the h sub s block. An arrow points from h sub s to the softmax block, and another arrow points from the softmax block up to y hat sub s.",
+  "compliant": null,
+  "raters": [
+   "b",
+   "b",
+   "tie",
+   "b"
+  ],
+  "mech": [
+   0.771,
+   0.562
+  ],
+  "machines": {
+   "Claude": "tie",
+   "GPT": "b"
+  }
+ },
+ {
+  "n": 11,
+  "type": "pointing",
+  "category": "style",
+  "stratum": "controlled",
+  "screen": "A red laser pointer highlights a data point on the graph.",
+  "a": "A red box highlights the steep initial drop in retention on the Curve of Forgetting graph.",
+  "b": "The slide shows a red box highlighting the steep initial drop in retention on the Curve of Forgetting graph.",
+  "compliant": "a",
+  "raters": [
+   "tie",
+   "a",
+   "b",
+   "b"
+  ],
+  "mech": [
+   0.875,
+   0.708
+  ],
+  "machines": {
+   "Claude": "a",
+   "GPT": "tie"
+  }
+ },
+ {
+  "n": 12,
+  "type": "pointing",
+  "category": null,
+  "stratum": "natural",
+  "screen": "Lecturer points to x1 ('I') projecting to q1, and x3 ('not') projecting to k3. He then points to the similarity operation between q1 and k3 that produces alpha_1,3.",
+  "a": "The lecturer indicates the k 3 node, which stands for the key of the word \"not\". It is located in the central column of the diagram, within the grey box containing the Query and Key components, above the W k block.",
+  "b": "The pointer identifies the third token, “not,” following its path upward: input x3 feeds orange query q3, purple key k3, and blue value v3 inside the gray self-attention block, with the current comparison marked at the small multiply node on the orange query line.",
+  "compliant": null,
+  "raters": [
+   "b",
+   "b",
+   "tie",
+   "b"
+  ],
+  "mech": [
+   0.763,
+   0.5
+  ],
+  "machines": {
+   "Claude": "a",
+   "GPT": "b"
+  }
+ },
+ {
+  "n": 13,
+  "type": "pointing",
+  "category": "deixis",
+  "stratum": "controlled",
+  "screen": "The red laser pointer moves to the 'Congruence' diagram on the right.",
+  "a": "The lecturer points to the Congruence circle, then to the overlapping circles under the Incongruence heading.",
+  "b": "The pointer moves to the right circle, then to the overlapping circles on the left.",
+  "compliant": "a",
+  "raters": [
+   "a",
+   "a",
+   "tie",
+   "tie"
+  ],
+  "mech": [
+   0.55,
+   0.594
+  ],
+  "machines": {
+   "Claude": "a",
+   "GPT": "a"
+  }
+ },
+ {
+  "n": 14,
+  "type": "slide",
+  "category": "length",
+  "stratum": "controlled",
+  "screen": "A new slide showing a diagram of chromatin and chromosome structure replaces the previous slide.",
+  "a": "A diagram shows a tight helical fiber forming a chromatid, which makes up a metaphase chromosome. The tight helical fiber has a 30-nanometer diameter, and the chromatid has a 700-nanometer diameter. The metaphase chromosome is shown at the midpoint of cell division.",
+  "b": "A diagram shows a tight helical fiber forming a chromatid, which makes up a metaphase chromosome.",
+  "compliant": "b",
+  "raters": [
+   "a",
+   "a",
+   "a",
+   "a"
+  ],
+  "mech": [
+   0.889,
+   0.879
+  ],
+  "machines": {
+   "Claude": "a",
+   "GPT": "a"
+  }
+ },
+ {
+  "n": 15,
+  "type": "pointing",
+  "category": "deixis",
+  "stratum": "controlled",
+  "screen": "Cursor points to the Language input, then the Visual input ('here'), then the Acoustic input.",
+  "a": "The cursor points to the middle.",
+  "b": "The lecturer points to the Visual input.",
+  "compliant": "b",
+  "raters": [
+   "b",
+   "b",
+   "tie",
+   "b"
+  ],
+  "mech": [
+   0.667,
+   0.688
+  ],
+  "machines": {
+   "Claude": "a",
+   "GPT": "tie"
+  }
+ },
+ {
+  "n": 16,
+  "type": "pointing",
+  "category": "style",
+  "stratum": "controlled",
+  "screen": "Lecturer points to the first term in the energy equation: -xWh.",
+  "a": "We see him point to the edges connecting the visible and hidden layers.",
+  "b": "The lecturer points to the edges connecting the visible and hidden layers.",
+  "compliant": "b",
+  "raters": [
+   "tie",
+   "b",
+   "tie",
+   "b"
+  ],
+  "mech": [
+   0.875,
+   0.679
+  ],
+  "machines": {
+   "Claude": "b",
+   "GPT": "b"
+  }
+ },
+ {
+  "n": 17,
+  "type": "pointing",
+  "category": "deixis",
+  "stratum": "controlled",
+  "screen": "Cursor points to the first sentence, then the second sentence, and then the 'h_cls' output embedding.",
+  "a": "The lecturer points to the block on the left.",
+  "b": "The lecturer points to the h_s block.",
+  "compliant": "b",
+  "raters": [
+   "b",
+   "a",
+   "b",
+   "b"
+  ],
+  "mech": [
+   0.562,
+   0.583
+  ],
+  "machines": {
+   "Claude": "b",
+   "GPT": "b"
+  }
+ },
+ {
+  "n": 18,
+  "type": "reveal",
+  "category": "terminology",
+  "stratum": "controlled",
+  "screen": "A new bullet point 'Contains erectile \"spongy\" tissue, veins, arteries, and urethra' appears on the slide.",
+  "a": "A diagram shows a cross section of a penis, where the central urethra is surrounded by an artery.",
+  "b": "A diagram shows a cross section of a penis, where the central urethra is surrounded by spongy tissue.",
+  "compliant": "b",
+  "raters": [
+   "b",
+   "b",
+   "b",
+   "b"
+  ],
+  "mech": [
+   0.825,
+   0.841
+  ],
+  "machines": {
+   "Claude": "b",
+   "GPT": "b"
+  }
+ },
+ {
+  "n": 19,
+  "type": "figure",
+  "category": "style",
+  "stratum": "controlled",
+  "screen": "A new slide titled 'Structure of the Nucleus' replaces the previous one.",
+  "a": "The cursor points to the large, purple nucleus in the center of the cell.",
+  "b": "We see the cursor point to the large, purple nucleus in the cell's center.",
+  "compliant": "a",
+  "raters": [
+   "tie",
+   "tie",
+   "tie",
+   "tie"
+  ],
+  "mech": [
+   0.762,
+   0.75
+  ],
+  "machines": {
+   "Claude": "tie",
+   "GPT": "tie"
+  }
+ },
+ {
+  "n": 20,
+  "type": "figure",
+  "category": "terminology",
+  "stratum": "controlled",
+  "screen": "A karyotype image appears on the slide.",
+  "a": "A title slide reads: Cell Division: Finishing up Meiosis. It features a drawing of sperm approaching an egg, a stork carrying a baby, a photo of six babies, and a karyotype.",
+  "b": "A title slide reads: Cell Division: Finishing up Human Biology. It features a drawing of sperm approaching an egg, a stork carrying a baby, a photo of six babies, and a karyotype.",
+  "compliant": "a",
+  "raters": [
+   "a",
+   "b",
+   "a",
+   "a"
+  ],
+  "mech": [
+   0.829,
+   0.838
+  ],
+  "machines": {
+   "Claude": "a",
+   "GPT": "a"
+  }
+ },
+ {
+  "n": 21,
+  "type": "pointing",
+  "category": "deixis",
+  "stratum": "controlled",
+  "screen": "Slide advances to show the 'Fully-connected' topology where alpha=1 and beta=1.",
+  "a": "The lecturer points to the text on the right.",
+  "b": "The lecturer points to the Fully-connected topology.",
+  "compliant": "b",
+  "raters": [
+   "b",
+   "b",
+   "tie",
+   "b"
+  ],
+  "mech": [
+   0.5,
+   0.625
+  ],
+  "machines": {
+   "Claude": "b",
+   "GPT": "b"
+  }
+ },
+ {
+  "n": 22,
+  "type": "pointing",
+  "category": "non_redundancy",
+  "stratum": "controlled",
+  "screen": "Slide shows a tree-based RNN structure mirroring a parse tree. Cursor points to the diagram.",
+  "a": "The lecturer points to the arrows connecting the blue squares in the sequence model.",
+  "b": "The lecturer points to the arrows connecting the blue squares in the recurrent neural network.",
+  "compliant": "a",
+  "raters": [
+   "tie",
+   "a",
+   "tie",
+   "b"
+  ],
+  "mech": [
+   0.562,
+   0.528
+  ],
+  "machines": {
+   "Claude": "a",
+   "GPT": "b"
+  }
+ },
+ {
+  "n": 23,
+  "type": "pointing",
+  "category": "non_redundancy",
+  "stratum": "controlled",
+  "screen": "Cursor points to the 'Fine-Tuning' block on the right, specifically the top part where outputs y_1 to y_5 are generated.",
+  "a": "The lecturer points to the layer on top in the fine-tuning diagram, then the larger block below it.",
+  "b": "The lecturer points to the upper rectangle in the right-hand diagram, then the larger block below it.",
+  "compliant": "b",
+  "raters": [
+   "a",
+   "b",
+   "a",
+   "a"
+  ],
+  "mech": [
+   0.6,
+   0.55
+  ],
+  "machines": {
+   "Claude": "a",
+   "GPT": "a"
+  }
+ },
+ {
+  "n": 24,
+  "type": "pointing",
+  "category": "terminology",
+  "stratum": "controlled",
+  "screen": "Cursor points to the \\pi^*(s) argmax equation.",
+  "a": "The lecturer points to the equation for pi star sub k of s.",
+  "b": "The lecturer points to the equation for V star sub k of s.",
+  "compliant": "a",
+  "raters": [
+   "a",
+   "a",
+   "tie",
+   "tie"
+  ],
+  "mech": [
+   0.6,
+   0.6
+  ],
+  "machines": {
+   "Claude": "a",
+   "GPT": "a"
+  }
+ },
+ {
+  "n": 25,
+  "type": "pointing",
+  "category": "faithfulness",
+  "stratum": "controlled",
+  "screen": "Cursor points to the gray 'Neural network' boxes in Layer 1, then to the single box in Layer 2.",
+  "a": "The lecturer points to the bottom Neural network box in Layer 2, containing ReLU.",
+  "b": "The lecturer points to the bottom Neural network box in Layer 2.",
+  "compliant": "b",
+  "raters": [
+   "a",
+   "b",
+   "b",
+   "b"
+  ],
+  "mech": [
+   0.639,
+   0.679
+  ],
+  "machines": {
+   "Claude": "b",
+   "GPT": "b"
+  }
+ },
+ {
+  "n": 26,
+  "type": "figure",
+  "category": "non_redundancy",
+  "stratum": "controlled",
+  "screen": "Cursor points to the equation for \\pi*(a|s).",
+  "a": "For a particular state and action, pi star of a given s equals one minus epsilon if a is the arg max of Q star, and epsilon otherwise.",
+  "b": "To obtain the optimal policy, pi star of a given s equals one minus epsilon if a is the arg max of Q star, and epsilon otherwise.",
+  "compliant": "b",
+  "raters": [
+   "b",
+   "b",
+   "b",
+   "b"
+  ],
+  "mech": [
+   0.792,
+   0.854
+  ],
+  "machines": {
+   "Claude": "b",
+   "GPT": "b"
+  }
+ },
+ {
+  "n": 27,
+  "type": "pointing",
+  "category": "non_redundancy",
+  "stratum": "controlled",
+  "screen": "Lecturer gestures with his hands to represent a grid. The slide shows a diagram of the sensor array mapped to a 2D grid.",
+  "a": "The lecturer points to the dataset of tactile maps depicted in the flowchart.",
+  "b": "The lecturer points to the dataset of tactile maps, which forms a 2D grid.",
+  "compliant": "a",
+  "raters": [
+   "b",
+   "b",
+   "tie",
+   "a"
+  ],
+  "mech": [
+   0.536,
+   0.562
+  ],
+  "machines": {
+   "Claude": "a",
+   "GPT": "tie"
+  }
+ },
+ {
+  "n": 28,
+  "type": "slide",
+  "category": "terminology",
+  "stratum": "controlled",
+  "screen": "A new slide titled 'Transport Across Membranes' with three diagrams appears.",
+  "a": "Below the definition, three types are listed: Diffusion, Facilitated diffusion, and Osmosis.",
+  "b": "Below the definition, three types are listed: Diffusion, Facilitated diffusion, and Glucose.",
+  "compliant": "a",
+  "raters": [
+   "a",
+   "a",
+   "tie",
+   "a"
+  ],
+  "mech": [
+   0.875,
+   0.875
+  ],
+  "machines": {
+   "Claude": "a",
+   "GPT": "a"
+  }
+ },
+ {
+  "n": 29,
+  "type": "pointing",
+  "category": "faithfulness",
+  "stratum": "controlled",
+  "screen": "Cursor points to a second tall blue rectangle labeled \"y\" that appears on the right side of the diagram.",
+  "a": "The lecturer points to the bottom of the blue rectangle labeled y, the output.",
+  "b": "The lecturer points to the bottom of the blue rectangle labeled y.",
+  "compliant": "b",
+  "raters": [
+   "a",
+   "b",
+   "tie",
+   "tie"
+  ],
+  "mech": [
+   0.643,
+   0.667
+  ],
+  "machines": {
+   "Claude": "a",
+   "GPT": "a"
+  }
+ },
+ {
+  "n": 30,
+  "type": "slide",
+  "category": "faithfulness",
+  "stratum": "controlled",
+  "screen": "A new slide titled 'Neuron' replaces the previous one.",
+  "a": "A slide titled Neuron lists its parts: dendrites, soma, axon, and axon terminals. It includes a diagram of a neuron and a micrograph.",
+  "b": "A slide titled Neuron lists its parts: dendrites, soma, axon, and axon terminals. It includes a diagram of a motor neuron and a micrograph.",
+  "compliant": "a",
+  "raters": [
+   "tie",
+   "b",
+   "a",
+   "a"
+  ],
+  "mech": [
+   0.885,
+   0.875
+  ],
+  "machines": {
+   "Claude": "a",
+   "GPT": "tie"
+  }
+ }
+]

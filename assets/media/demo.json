@@ -1,0 +1,47 @@
+{
+ "speech": {
+  "s1": {
+   "start": 0.3,
+   "end": 3.02
+  },
+  "s2": {
+   "start": 3.62,
+   "end": 8.37
+  },
+  "s3": {
+   "start": 9.07,
+   "end": 15.36
+  },
+  "s4": {
+   "start": 15.86,
+   "end": 21.64
+  },
+  "s5": {
+   "start": 22.24,
+   "end": 26.71
+  }
+ },
+ "cues": {
+  "d1": {
+   "at": 3.12,
+   "audio": "assets/media/ad/d1.mp3",
+   "seconds": 7.81
+  },
+  "d2": {
+   "at": 8.47,
+   "audio": "assets/media/ad/d2.mp3",
+   "seconds": 5.67
+  },
+  "d3": {
+   "at": 15.46,
+   "audio": null,
+   "seconds": 0.0
+  },
+  "d4": {
+   "at": 21.74,
+   "audio": "assets/media/ad/d4.mp3",
+   "seconds": 10.59
+  }
+ },
+ "duration": 27.9
+}

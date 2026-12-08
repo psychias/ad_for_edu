@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AD4Edu: audio description for university lectures</title>
+<meta name="description" content="AD4Edu is a benchmark for audio description of slide-based university lectures: a 45-rule standard, a metric that names the rule a description breaks, and the preferences of four blind and low-vision raters. With demos you can hear and try.">
+<link rel="canonical" href="https://psychias.github.io/ad_for_edu/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AD4Edu: audio description for university lectures">
+<meta property="og:description" content="A 45-rule standard, a rule-diagnosable metric, and what four blind and low-vision raters preferred. With demos you can hear and try.">
+<meta property="og:url" content="https://psychias.github.io/ad_for_edu/">
+<meta property="og:image" content="https://psychias.github.io/ad_for_edu/assets/img/og.png">
+<meta property="og:image:alt" content="AD4Edu. Audio description for university lectures. A strip of speech blocks with short pauses, and a description placed in one pause.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="citation_title" content="AD4Edu: Benchmarking University Lecture Audio Description across Accessibility Standards, Metrics, and Learner Preferences">
+<meta name="citation_author" content="Psychias, Stylianos">
+<meta name="citation_author" content="Gao, Yingqiang">
+<meta name="citation_publication_date" content="2026/10/12">
+<meta name="citation_arxiv_id" content="2610.17042">
+<meta name="citation_pdf_url" content="https://arxiv.org/pdf/2610.17042">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script>
+/* Apply saved display settings before first paint, so the page never flashes the wrong theme. */
+(function () {
+  try {
+    var s = JSON.parse(localStorage.getItem("ad4edu-display") || "{}"), r = document.documentElement;
+    if (s.theme && s.theme !== "system") r.setAttribute("data-theme", s.theme);
+    if (s.scale) r.style.setProperty("--scale", s.scale);
+    if (s.spacing === "wide") r.setAttribute("data-spacing", "wide");
+  } catch (e) {}
+  document.documentElement.className = "js";
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the main content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="#top" aria-label="AD4Edu, top of page">AD4Edu</a>
+    <details class="display" id="display" hidden>
+      <summary>Display settings</summary>
+      <form class="display-form" id="display-form">
+        <fieldset>
+          <legend>Colours</legend>
+          <label><input type="radio" name="theme" value="system" checked> Follow my system</label>
+          <label><input type="radio" name="theme" value="light"> Light</label>
+          <label><input type="radio" name="theme" value="dark"> Dark</label>
+          <label><input type="radio" name="theme" value="yb"> Yellow on black</label>
+          <label><input type="radio" name="theme" value="hc"> Black on white</label>
+        </fieldset>
+        <fieldset>
+          <legend>Text size</legend>
+          <label><input type="radio" name="scale" value="1" checked> Normal</label>
+          <label><input type="radio" name="scale" value="1.25"> Large</label>
+          <label><input type="radio" name="scale" value="1.5"> Larger</label>
+          <label><input type="radio" name="scale" value="2"> Largest</label>
+        </fieldset>
+        <fieldset>
+          <legend>Line spacing</legend>
+          <label><input type="radio" name="spacing" value="normal" checked> Normal</label>
+          <label><input type="radio" name="spacing" value="wide"> Wide</label>
+        </fieldset>
+        <fieldset>
+          <legend>Keyboard</legend>
+          <label><input type="checkbox" name="shortcuts" checked> Single-key shortcuts in the demos</label>
+        </fieldset>
+        <p class="note">These settings are saved in this browser only.</p>
+      </form>
+    </details>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="hero wrap" id="top" aria-labelledby="title">
+  <p class="kicker">Audio description for university lectures</p>
+  <h1 id="title">AD4Edu</h1>
+  <p class="lead">A lecturer says <q>as you can see here</q>, and a blind student hears nothing more. AD4Edu is a benchmark for the spoken descriptions that fill that gap: a 45-rule standard, a metric that names the rule a description breaks, and the preferences of four blind and low-vision raters.</p>
+
+  <p class="byline"><span class="who">Stylianos Psychias</span> and <span class="who">Yingqiang Gao</span><br>
+  Department of Computational Linguistics, University of Zurich</p>
+  <p class="status-line">Preprint, <a href="https://arxiv.org/abs/2610.17042">arXiv 2610.17042</a>. Paper title: <cite>AD4Edu: Benchmarking University Lecture Audio Description across Accessibility Standards, Metrics, and Learner Preferences</cite>.</p>
+
+  <ul class="actions" aria-label="Paper and resources">
+    <li><a class="btn" href="https://arxiv.org/abs/2610.17042">Read the paper on arXiv</a></li>
+    <li><a class="btn btn-plain" href="https://github.com/psychias/ad_for_edu">Code on GitHub</a></li>
+    <li><a class="btn btn-plain" href="https://huggingface.co/datasets/Hermeneia/AD4Edu">Data and models on Hugging Face</a></li>
+    <li><a class="btn btn-plain" href="#tools">All tools</a></li>
+  </ul>
+
+  <figure class="gapfig">
+    <div class="strip" id="hero-strip" aria-hidden="true"></div>
+    <figcaption>In the lectures we studied, the pause after a visual moment is short: half of them are 0.5 seconds or less. A description of a chart takes several seconds to say. Where it goes, how long it may be, and when silence is the better choice are what the standard decides.</figcaption>
+  </figure>
+
+  <nav class="toc" aria-labelledby="toc-h">
+    <h2 id="toc-h">On this page</h2>
+    <ol>
+      <li><a href="#demo">Hear a lecture with descriptions</a></li>
+      <li><a href="#findings">What the paper found</a></li>
+      <li><a href="#rate">Rate descriptions yourself</a></li>
+      <li><a href="#standard">The 45-rule standard</a></li>
+      <li><a href="#score">Score a description</a></li>
+      <li><a href="#built">How the benchmark was built</a></li>
+      <li><a href="#tools">Tools, data and models</a></li>
+      <li><a href="#limits">Limits</a></li>
+      <li><a href="#cite">Cite</a></li>
+      <li><a href="#accessibility">Accessibility of this page</a></li>
+    </ol>
+  </nav>
+</section>
+
+<section class="band" id="demo" aria-labelledby="demo-h">
+  <div class="wrap">
+    <h2 id="demo-h">Hear a lecture with descriptions</h2>
+    <p class="prose">This is a 28-second lecture clip made for this page. The lecturer points at a chart and says <q>this point here</q>, reads three bullets aloud, and shows an equation without reading it. Play it once with descriptions off, then with them on. Nothing plays until you start it.</p>
+
+    <div class="player" id="player">
+      <div class="stage" id="stage">
+        <video id="lecture" controls preload="metadata" playsinline poster="assets/media/poster.png" aria-label="Demo lecture: the market for coffee">
+          <source src="assets/media/demo.mp4" type="video/mp4">
+          <track kind="captions" src="assets/media/captions.vtt" srclang="en" label="Lecturer, captions">
+          <track kind="descriptions" src="assets/media/descriptions.vtt" srclang="en" label="Descriptions">
+        </video>
+        <p class="ad-bar" id="ad-bar" hidden></p>
+        <audio id="ad-audio" preload="none"></audio>
+        <p class="sound-only" id="sound-only" hidden>Picture hidden. This is what the lecture gives a listener who cannot see the slides.</p>
+      </div>
+
+      <div class="controls" id="controls" hidden>
+        <div class="transport">
+          <button type="button" class="btn" id="play">Play the lecture</button>
+          <button type="button" class="btn btn-plain" id="restart">Start again</button>
+          <button type="button" class="btn btn-plain" id="continue" hidden>Continue the lecture</button>
+          <p class="clock" id="clock">0:00 of 0:28</p>
+        </div>
+        <div class="strip strip-player" id="player-strip" aria-hidden="true"></div>
+
+        <div class="options">
+          <fieldset>
+            <legend>Descriptions</legend>
+            <label><input type="radio" name="ad" value="on" checked> On</label>
+            <label><input type="radio" name="ad" value="off"> Off</label>
+          </fieldset>
+          <fieldset>
+            <legend>When a description is longer than the pause</legend>
+            <label><input type="radio" name="delivery" value="extended" checked> Hold the lecture until it ends</label>
+            <label><input type="radio" name="delivery" value="gap"> Keep the lecture running</label>
+          </fieldset>
+          <fieldset>
+            <legend>Who speaks the description</legend>
+            <label><input type="radio" name="voice" value="audio" checked> This page, as audio</label>
+            <label><input type="radio" name="voice" value="reader"> My screen reader</label>
+          </fieldset>
+          <fieldset>
+            <legend>Picture</legend>
+            <label><input type="checkbox" id="hide-picture"> Hide the picture and listen only</label>
+          </fieldset>
+        </div>
+        <p class="status" id="player-status">Ready. Descriptions are on.</p>
+      </div>
+    </div>
+
+    <h3 id="transcript-h">The whole clip as text</h3>
+    <p class="prose">What the lecturer says and what is described, in order, with the rule each description applies.</p>
+    <ol class="transcript" aria-labelledby="transcript-h">
+{{TRANSCRIPT}}
+    </ol>
+    <p class="note">The voices are synthetic and the slides were drawn for this page. No lecture recording is shown or played anywhere on this site.</p>
+  </div>
+</section>
+
+<section class="wrap" id="findings" aria-labelledby="findings-h">
+  <h2 id="findings-h">What the paper found</h2>
+  <p class="prose">We asked three questions. Each answer below is one sentence, then the table behind it.</p>
+
+  <article class="finding" aria-labelledby="f1-h">
+    <h3 id="f1-h">1. A judge that applies the standard finds rule violations that text overlap misses</h3>
+    <p class="prose">On 250 pairs of descriptions that differ in exactly one rule category, the rubric mode of AD4Edu-Eval decides 72% of the pairs and prefers the compliant description on 88.3% of them; with its tie-breaks it decides 99% at 85.4%. chrF, which compares against reference descriptions, is right on 61.2%. These accuracies are an upper bound, because the test pairs follow the rubric's own categories.</p>
+    <figure class="chart" id="chart-validity" aria-hidden="true"></figure>
+    {{TABLE_VALIDITY}}
+  </article>
+
+  <article class="finding" aria-labelledby="f2-h">
+    <h3 id="f2-h">2. Preference post-training did not make the models more compliant</h3>
+    <p class="prose">We fine-tuned seven open vision-language models on the reference descriptions, then post-trained them with direct preference optimization on judge-ordered and controlled pairs. After post-training, mechanical-mode compliance fell on all nine model rows, and so did chrF. Without any fine-tuning, a strong model reaches 0.553, close to a baseline that only reads the slide title aloud (0.532).</p>
+    <figure class="chart" id="chart-systems" aria-hidden="true"></figure>
+    {{TABLE_SYSTEMS}}
+  </article>
+
+  <article class="finding" aria-labelledby="f3-h">
+    <h3 id="f3-h">3. Following the standard is not the same as being preferred</h3>
+    <p class="prose">Four blind and low-vision raters compared 400 pairs by ear, 1,600 judgments in all. On pointing references they sided with the standard almost every time. On length they did the opposite: each rater chose the longer description, the one the standard penalizes, on 67 to 90% of the pairs they decided. The raters heard each description on its own, not inside the lecture, so a longer description never cost them any of the lecturer's speech.</p>
+    <figure class="chart" id="chart-raters" aria-hidden="true"></figure>
+    {{TABLE_PER_RATER}}
+    <p class="prose">Across all 400 pairs, the metrics that use a judge model agree with individual raters on 54 to 77% of decided pairs. The two modes of AD4Edu-Eval that need no judge are at chance for every rater: they measure compliance, not preference.</p>
+    {{TABLE_HUMAN}}
+  </article>
+</section>
+
+<section class="band" id="rate" aria-labelledby="rate-h">
+  <div class="wrap">
+    <h2 id="rate-h">Rate descriptions yourself</h2>
+    <p class="prose">These are {{PAIR_COUNT}} of the 400 pairs the raters judged: four for each rule category and six that differ naturally. Choose the description you would rather hear, then see which one follows the standard and what the four raters chose.</p>
+
+    <div class="rater" id="rater" hidden>
+      <p class="progress" id="rater-progress"></p>
+      <div class="context">
+        <h3 id="rater-context-h">The moment</h3>
+        <p id="rater-context"></p>
+      </div>
+      <div class="pair">
+        <div class="side">
+          <h3 id="side-a-h">Description A</h3>
+          <p class="desc" id="desc-a"></p>
+          <button type="button" class="btn btn-plain btn-speak" id="speak-a" hidden>Speak description A</button>
+        </div>
+        <div class="side">
+          <h3 id="side-b-h">Description B</h3>
+          <p class="desc" id="desc-b"></p>
+          <button type="button" class="btn btn-plain btn-speak" id="speak-b" hidden>Speak description B</button>
+        </div>
+      </div>
+      <form id="rater-form">
+        <fieldset>
+          <legend>Which would you rather hear at this moment?</legend>
+          <label><input type="radio" name="choice" value="a"> Description A</label>
+          <label><input type="radio" name="choice" value="b"> Description B</label>
+          <label><input type="radio" name="choice" value="tie"> They are about equal</label>
+        </fieldset>
+        <div class="transport">
+          <button type="submit" class="btn" id="rater-submit">Show the result</button>
+          <button type="button" class="btn btn-plain" id="rater-next" hidden>Next pair</button>
+        </div>
+      </form>
+      <div class="result" id="rater-result" tabindex="-1" hidden></div>
+      <p class="status" id="rater-tally"></p>
+      <details class="help">
+        <summary>Keyboard shortcuts for this demo</summary>
+        <ul>
+          <li><kbd>1</kbd> speaks description A, <kbd>2</kbd> speaks description B (uses the browser's voice).</li>
+          <li><kbd>A</kbd>, <kbd>B</kbd> or <kbd>E</kbd> chooses A, B or equal.</li>
+          <li><kbd>N</kbd> moves to the next pair once the result is shown.</li>
+        </ul>
+        <p>The shortcuts work while the focus is inside this demo and not in a text field. Switch them off under Display settings at the top of the page.</p>
+      </details>
+    </div>
+
+    <div class="no-js-only">
+      <h3>One pair from each rule category</h3>
+      <p class="prose">The interactive version needs JavaScript. Here are six of the pairs as text.</p>
+      <ul class="examples">
+{{PAIR_EXAMPLES}}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="standard" aria-labelledby="standard-h">
+  <h2 id="standard-h">The 45-rule standard</h2>
+  <p class="prose">We consolidated WCAG 2.2, the DCMP Description Key, NCAM's STEM description practices, the Netflix style guide and ClearSpeak into one standard for lecture description: 24 documented rules taken from those sources and 21 provisional rules for what they do not cover, such as pointing and delivery timing. A blind or low-vision university staff member with professional experience in digital accessibility reviewed the 13 provisional rules that had no sufficient literature and judged ten correct.</p>
+
+  <form class="filters" id="rule-filters" hidden>
+    <div class="field">
+      <label for="rule-search">Search the rule text</label>
+      <input type="search" id="rule-search" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="rule-family">Kind of content</label>
+      <select id="rule-family">{{FAMILY_OPTIONS}}</select>
+    </div>
+    <div class="field">
+      <label for="rule-route">How it is checked</label>
+      <select id="rule-route">
+        <option value="">Any</option>
+        <option value="mechanical">Checked mechanically (14)</option>
+        <option value="judge">Checked by a judge model (17)</option>
+        <option value="unscored">Not scored (12)</option>
+        <option value="penalty">Enforced across the lecture (2)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="rule-tag">Origin</label>
+      <select id="rule-tag">
+        <option value="">Any</option>
+        <option value="DOC">Documented in a cited source (24)</option>
+        <option value="PROV">Provisional (21)</option>
+      </select>
+    </div>
+    <div class="field field-check">
+      <label><input type="checkbox" id="rule-reviewed"> Only rules that staff member reviewed (13)</label>
+    </div>
+    <button type="reset" class="btn btn-plain">Clear the filters</button>
+  </form>
+  <p class="status" id="rule-count">All {{RULE_COUNT}} rules are shown.</p>
+
+  <ol class="rules" id="rules">
+{{RULES}}
+  </ol>
+</section>
+
+<section class="band" id="score" aria-labelledby="score-h">
+  <div class="wrap">
+    <h2 id="score-h">Score a description</h2>
+    <p class="prose">This is the mechanical mode of AD4Edu-Eval, running in your browser. It checks four of the six rule categories with fixed rules and no model. Faithfulness and non-redundancy need a local language model, and the rubric mode needs a judge model, so they are not run here. A high score means the description follows these rules. It does not mean a listener would prefer it.</p>
+
+    <form class="scorer" id="scorer" hidden>
+      <div class="field">
+        <label for="score-preset">Start from an example</label>
+        <select id="score-preset"></select>
+      </div>
+      <div class="field">
+        <label for="score-text">The description</label>
+        <textarea id="score-text" rows="4" spellcheck="true"></textarea>
+      </div>
+      <div class="field">
+        <label for="score-slide">What is on the slide: its text and a short summary</label>
+        <textarea id="score-slide" rows="3"></textarea>
+      </div>
+      <div class="field field-short">
+        <label for="score-pause">Pause after the moment, in seconds</label>
+        <input type="number" id="score-pause" min="0" max="30" step="0.1" value="0.5" inputmode="decimal">
+      </div>
+      <div class="field field-check">
+        <label><input type="checkbox" id="score-cursor" checked> The recording shows the lecturer's pointer</label>
+      </div>
+      <button type="submit" class="btn">Score this description</button>
+    </form>
+    <div class="result" id="score-result" tabindex="-1" hidden></div>
+    <p class="no-js-only prose">The scorer needs JavaScript. The same checks are in the <a href="https://github.com/psychias/ad_for_edu">code repository</a>, under <code>src/ad_for_edu/compliance/components</code>.</p>
+  </div>
+</section>
+
+<section class="wrap" id="built" aria-labelledby="built-h">
+  <h2 id="built-h">How the benchmark was built</h2>
+  <ol class="steps">
+    <li>
+      <h3>Lectures</h3>
+      <p>66 recordings from ten lecture series in six subjects: anatomy, biology, psychology, dentistry, machine learning and mathematics. Each is transcribed word by word, its pauses are detected, and its slide text is read by OCR.</p>
+    </li>
+    <li>
+      <h3>Moments</h3>
+      <p>A detector proposes visual events from scene changes, slide-text changes and speech gaps. A vision-language model keeps the ones that matter for learning and gives each a type, such as pointing, slide, reveal, figure or math. This yields 2,951 moments.</p>
+    </li>
+    <li>
+      <h3>Reference descriptions</h3>
+      <p>Three vision-language models read the standard and the context of each moment, and either write a description or decide to stay silent: 6,868 decisions, including 3,070 descriptions across 1,574 moments. No professional describer checked them, so we call them silver references.</p>
+    </li>
+    <li>
+      <h3>Preference pairs</h3>
+      <p>Two descriptions of one moment form a pair. Natural pairs are ordered by a judge that watches the clip. Controlled pairs differ in exactly one rule category. 3,540 pairs passed the quality checks.</p>
+    </li>
+    <li>
+      <h3>Blind and low-vision raters</h3>
+      <p>Four raters judged 400 held-out pairs by ear, in a screen-reader-native tool built with the university's equality, diversity and inclusion office. Their preferences are used for evaluation only; no model was trained on them.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="band" id="tools" aria-labelledby="tools-h">
+  <div class="wrap">
+    <h2 id="tools-h">Tools, data and models</h2>
+
+    <h3>Software</h3>
+    <ul class="cards">
+      <li class="card">
+        <h4><a href="https://github.com/psychias/ad_for_edu">ad_for_edu: the code</a></h4>
+        <p>Corpus construction from recordings, moment detection, description generation, pair building and judging, the standard as a data file, AD4Edu-Eval, and the training recipes. Apache 2.0.</p>
+      </li>
+      <li class="card">
+        <h4><a href="https://github.com/psychias/blv_annotation_tool">The rating tool</a></h4>
+        <p>The tool the four raters used: one HTML file that runs offline in the browser, with every description synthesized in advance. Built for screen readers from the start, with single-key shortcuts. Apache 2.0.</p>
+        <p><a href="demo/rating-tool.html">Try the rating tool with a made-up practice item</a></p>
+      </li>
+      <li class="card">
+        <h4><a href="https://github.com/psychias/blv_mediaplayer">LectureAD: the lecture player</a></h4>
+        <p>A macOS application that prepares a lecture once, speaks each description into a pause in the lecturer's speech, and writes caption files for the lecturer and for the descriptions. The <a href="#demo">demo above</a> follows the same convention. Apache 2.0.</p>
+      </li>
+    </ul>
+
+    <h3>Datasets</h3>
+    <ul class="cards">
+      <li class="card">
+        <h4><a href="https://huggingface.co/datasets/Hermeneia/AD4Edu-SFT">AD4Edu-SFT</a></h4>
+        <p>The reference descriptions and the training examples built from them: one row per moment and model family, with the slide text, the transcript window and the available pause.</p>
+      </li>
+      <li class="card">
+        <h4><a href="https://huggingface.co/datasets/Hermeneia/AD4Edu-Preferences">AD4Edu-Preferences</a></h4>
+        <p>The preference pairs, including the 400 pairs with the choices of the four raters.</p>
+      </li>
+      <li class="card">
+        <h4><a href="https://huggingface.co/datasets/Hermeneia/AD4Edu-keyframes">AD4Edu-keyframes</a></h4>
+        <p>The slide stills the two datasets refer to.</p>
+      </li>
+    </ul>
+    <p class="note">The datasets derive from copyrighted lecture video and are for research use only. Please do not redistribute them. <a href="https://huggingface.co/datasets/Hermeneia/AD4Edu">The overview card</a> explains how the parts join.</p>
+
+    <h3>Models</h3>
+    <p class="prose">Five LoRA adapters for Qwen3-VL, under Apache 2.0. A post-trained adapter is loaded on top of the fine-tuned adapter of its row; each model card shows the order.</p>
+    <ul class="links">
+      <li><a href="https://huggingface.co/Hermeneia/ad4edu-qwen3vl-2b-sft">Qwen3-VL 2B, slides and text, fine-tuned</a></li>
+      <li><a href="https://huggingface.co/Hermeneia/ad4edu-qwen3vl-8b-sft">Qwen3-VL 8B, slides and text, fine-tuned</a></li>
+      <li><a href="https://huggingface.co/Hermeneia/ad4edu-qwen3vl-2b-r3-dpo">Qwen3-VL 2B, slides and text, post-trained</a></li>
+      <li><a href="https://huggingface.co/Hermeneia/ad4edu-qwen3vl-2b-textonly-r3-dpo">Qwen3-VL 2B, text only, post-trained</a></li>
+      <li><a href="https://huggingface.co/Hermeneia/ad4edu-qwen3vl-8b-textonly-r3-dpo">Qwen3-VL 8B, text only, post-trained</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap" id="limits" aria-labelledby="limits-h">
+  <h2 id="limits-h">Limits</h2>
+  <ul class="prose-list">
+    <li><strong>AD4Edu-Eval measures compliance with the standard.</strong> We did not validate it as a measure of how good a description is, and its two offline modes do not predict what the raters preferred.</li>
+    <li><strong>Four raters.</strong> Their agreement with each other is low (Krippendorff's alpha of 0.14): above chance on the controlled pairs (70.4%), near chance on the natural ones (52.8%). The conclusions about preference are hypotheses.</li>
+    <li><strong>Descriptions were heard on their own.</strong> We did not place them in the lecture or measure whether they help a student follow it. The preference for longer descriptions cannot be separated from that condition.</li>
+    <li><strong>The reference descriptions are silver.</strong> Models wrote them under the standard; no professional describer or subject expert checked them.</li>
+    <li><strong>The lectures are slide-based, with readable slide text and a lot of pointing.</strong> The findings may not carry over to other subjects or teaching styles.</li>
+  </ul>
+</section>
+
+<section class="band" id="cite" aria-labelledby="cite-h">
+  <div class="wrap">
+    <h2 id="cite-h">Cite</h2>
+    <pre class="bibtex" id="bibtex" tabindex="0" aria-label="BibTeX entry for the paper">{{BIBTEX}}</pre>
+    <p><button type="button" class="btn btn-plain" id="copy-bibtex" hidden>Copy the BibTeX entry</button></p>
+    <h3>Acknowledgement</h3>
+    <p class="prose">This study was supported by the Department of Computational Linguistics and the Office for Equality, Diversity and Inclusion at the University of Zurich. We thank Daniele Corciulo for his expertise in digital inclusion and his feedback on accessible software, and the blind and low-vision participants for their contribution to this research.</p>
+  </div>
+</section>
+
+<section class="wrap" id="accessibility" aria-labelledby="accessibility-h">
+  <h2 id="accessibility-h">Accessibility of this page</h2>
+  <p class="prose">This page is written for screen-reader and low-vision users first. It aims to meet WCAG 2.2 at level AA.</p>
+  <ul class="prose-list">
+    <li>All content is readable without JavaScript. Scripts add the three demos and the rule filters.</li>
+    <li>Nothing plays or moves until you start it. The page does not use its own voice unless you press a button that says so; in the lecture demo you can have descriptions sent to your screen reader instead.</li>
+    <li>Every chart is drawn from the table that follows it and is hidden from screen readers. The table is the full content.</li>
+    <li>Display settings at the top of the page change colours, text size and line spacing. The page also follows your system's dark mode, contrast, forced colours and reduced motion settings.</li>
+    <li>Single-key shortcuts exist only inside the rating demo, are listed there, and can be switched off.</li>
+  </ul>
+  <p class="prose"><strong>What has been tested.</strong> Automated checks with axe-core, computed colour contrast for every theme, keyboard-only use of each demo, and layout at 320 pixels wide. <strong>What has not.</strong> At the time of writing, the page has not yet been walked through by a blind or low-vision person with NVDA, JAWS or VoiceOver. If you meet a barrier, please <a href="https://github.com/psychias/ad_for_edu/issues">open an issue</a> or write to the authors through the address on the paper.</p>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>AD4Edu. Page last updated {{BUILD_DATE}}. No tracking, no cookies, no requests to other sites. Text and code of this page: Apache 2.0. Typeface: Atkinson Hyperlegible Next, by the Braille Institute, under the SIL Open Font License.</p>
+    <p><a href="#top">Back to the top</a></p>
+  </div>
+</footer>
+
+<div class="sr-only" id="live" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<script type="application/json" id="demo-data">{{DEMO_JSON}}</script>
+<script type="application/json" id="pairs-data">{{PAIRS_JSON}}</script>
+<script type="application/json" id="scorer-rules">{{SCORER_RULES_JSON}}</script>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/scorer.js" defer></script>
+<script src="assets/js/player.js" defer></script>
+<script src="assets/js/rater.js" defer></script>
+<script src="assets/js/rules.js" defer></script>
+<script src="assets/js/charts.js" defer></script>
+</body>
+</html>
