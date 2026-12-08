@@ -118,28 +118,45 @@ def structure(html: str) -> None:
 
 
 def privacy() -> None:
+    # The one lecture the demo plays from YouTube is named on the page on purpose; no other
+    # lecture or video id may appear, and none at all in the rated pairs.
+    lecture = json.loads((SITE / "assets" / "media" / "lecture.json").read_text(encoding="utf-8"))
+    video = lecture["video"]
     published = [SITE / "index.html", *sorted((SITE / "data").glob("*.json")), *sorted((SITE / "assets" / "js").glob("*.js"))]
     for path in published:
         text = path.read_text(encoding="utf-8")
-        check(not re.search(r"__[A-Za-z0-9_-]{11}\b", text), f"{path.name}: a lecture or video id")
-        check("youtu" not in text.lower(), f"{path.name}: a video link")
+        ids = {m.group(1) for m in re.finditer(r"__([A-Za-z0-9_-]{11})", text)}
+        check(not ids, f"{path.name}: lecture ids {sorted(ids)}")
+        links = {m.group(1) for m in re.finditer(r"(?:v=|/embed/|youtu\.be/)([A-Za-z0-9_-]{11})", text)}
+        check(links <= {video}, f"{path.name}: links to other videos {sorted(links - {video})}")
         check("Lecturer said" not in text and "On-screen text (OCR)" not in text, f"{path.name}: transcript or OCR from the dataset")
-    pairs = json.loads((SITE / "data" / "pairs.json").read_text(encoding="utf-8"))
+    pairs_text = (SITE / "data" / "pairs.json").read_text(encoding="utf-8")
+    check(video not in pairs_text, "the rated pairs carry a video id")
+    pairs = json.loads(pairs_text)
     for pair in pairs:
         check(set(pair["raters"]) <= {"a", "b", "tie"} and len(pair["raters"]) == 4, "rater field is not four pseudonymous choices")
-    media = [p for p in (SITE / "assets").rglob("*") if p.suffix.lower() in {".jpg", ".jpeg", ".png", ".mp4", ".mp3", ".webm"}]
-    # The synthetic demo clip, and the paper's own figures as listed in figures.json (each with
-    # alt text, and a credit where it shows a lecture slide). Nothing else.
+        for clip in pair["audio"]:
+            check(re.fullmatch(r"assets/media/voice/[0-9a-f]{16}", clip) is not None, f"unexpected audio path {clip}")
+            for ext in (".opus", ".mp3"):
+                check((SITE / (clip + ext)).exists(), f"missing study recording {clip}{ext}")
+
+    # Media: the paper's own figures (each with alt text, and a credit where a lecture slide shows),
+    # the raters' study recordings, the lecture demo's descriptions, the preview image. No video.
     figures = json.loads((SITE / "assets" / "img" / "paper" / "figures.json").read_text(encoding="utf-8"))
-    allowed = {"demo.mp4", "poster.png", "d1.mp3", "d2.mp3", "d4.mp3", "og.png"}
-    allowed |= {Path(f["src"]).name for f in figures.values()}
+    allowed = {"og.png"} | {Path(f["src"]).name for f in figures.values()}
+    allowed |= {Path(c["audio"]).name for c in lecture["cues"]}
+    allowed |= {Path(clip).name + ext for pair in pairs for clip in pair["audio"] for ext in (".opus", ".mp3")}
+    media = [p for p in (SITE / "assets").rglob("*") if p.suffix.lower() in {".jpg", ".jpeg", ".png", ".mp4", ".mp3", ".webm", ".opus", ".ogg", ".wav"}]
     check({p.name for p in media} <= allowed, f"unexpected media file: {sorted({p.name for p in media} - allowed)}")
+    check(not [p for p in media if p.suffix.lower() in {".mp4", ".webm"}], "a video file is in the site")
     html = (SITE / "index.html").read_text(encoding="utf-8")
     for key, fig in figures.items():
         check(len(fig["alt"]) > 40, f"figure {key} has no alt text")
         if fig["src"] in html:
-            check(f'alt="' in html.split(fig["src"], 1)[1][:400], f"figure {key} is shown without alt text")
+            check('alt="' in html.split(fig["src"], 1)[1][:400], f"figure {key} is shown without alt text")
     check("copyright remains with their publishers" in html, "the page does not credit the slides it shows")
+    check(lecture["author"] in html and lecture["title"].replace("&", "&amp;") in html, "the lecture is not credited")
+    check("<iframe" not in html, "the video must load only when the visitor presses Play")
 
 
 def luminance(colour: str) -> float:

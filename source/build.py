@@ -213,13 +213,32 @@ def options_html(pairs: list[tuple[str, str]]) -> str:
 # --------------------------------------------------------------------------------------
 
 LECTURE_ID = re.compile(r"__[A-Za-z0-9_-]{11}")
-PAIR_KEYS = {"n", "type", "category", "stratum", "screen", "a", "b", "compliant", "raters", "mech", "machines"}
+PAIR_KEYS = {"n", "type", "category", "stratum", "screen", "a", "b", "compliant", "raters", "mech", "machines", "audio"}
 PER_CATEGORY = 4
 NATURAL = 6
 MAX_WORDS = 60
 
 
-def load_pairs() -> list[dict]:
+def description(option: list[dict]) -> str:
+    need(option[-1]["role"] == "assistant", "option does not end with the description")
+    return " ".join(option[-1]["content"].split())
+
+
+def on_screen(prompt: str) -> str | None:
+    match = re.search(r"^What is on screen:\s*(.+)$", prompt, re.M)
+    return " ".join(match.group(1).split()) if match else None
+
+
+def order(row: dict) -> str:
+    return hashlib.sha256(row["pair_id"].encode()).hexdigest()
+
+
+def pair_key(pair_id: str) -> str:
+    """The name a pair is published under: a hash, so no lecture id leaves the building."""
+    return hashlib.sha256(pair_id.encode()).hexdigest()[:16]
+
+
+def rated_rows() -> list[dict]:
     import pyarrow.parquet as pq
 
     files = sorted((PREFS / "data").glob("test_human-*.parquet"))
@@ -227,6 +246,32 @@ def load_pairs() -> list[dict]:
     rows = pq.read_table(files[0]).to_pylist()
     need(len(rows) == 400, f"expected 400 rated pairs, found {len(rows)}")
     need(len({r["pair_id"] for r in rows}) == 400, "duplicate pair id in the rated split")
+    return rows
+
+
+def rated_sample(rows: list[dict] | None = None) -> list[dict]:
+    """Four pairs per rule category and six natural pairs, chosen by the hash of the pair id."""
+    rows = rows if rows is not None else rated_rows()
+
+    def usable(row: dict) -> bool:
+        a, b = description(row["option_a"]), description(row["option_b"])
+        return bool(on_screen(row["prompt"])) and max(len(a.split()), len(b.split())) <= MAX_WORDS
+
+    chosen: list[dict] = []
+    for category in CATEGORIES:
+        pool = sorted((r for r in rows if r["axis"] == category and usable(r)), key=order)
+        need(len(pool) >= PER_CATEGORY, f"too few usable {category} pairs")
+        chosen += pool[:PER_CATEGORY]
+    natural = sorted((r for r in rows if r["stratum"] == "natural_decided" and usable(r)), key=order)
+    chosen += natural[:NATURAL]
+    return sorted(chosen, key=order)
+
+
+def load_pairs() -> list[dict]:
+    rows = rated_rows()
+    audio_path = SITE / "source" / "pair_audio.json"
+    need(audio_path.exists(), "run source/make_audio.py first")
+    audio = json.loads(audio_path.read_text(encoding="utf-8"))
 
     machines = {}
     for name in ("claude-opus-5", "gpt-5.6-terra-pro"):
@@ -255,31 +300,16 @@ def load_pairs() -> list[dict]:
         need(side in {"a", "b", "tie"}, f"{name}: unexpected choice {side!r} for {pair_id}")
         return side
 
-    def description(option: list[dict]) -> str:
-        need(option[-1]["role"] == "assistant", "option does not end with the description")
-        return " ".join(option[-1]["content"].split())
-
-    def on_screen(prompt: str) -> str | None:
-        match = re.search(r"^What is on screen:\s*(.+)$", prompt, re.M)
-        return " ".join(match.group(1).split()) if match else None
-
-    def order(row: dict) -> str:
-        return hashlib.sha256(row["pair_id"].encode()).hexdigest()
-
-    def usable(row: dict) -> bool:
-        a, b = description(row["option_a"]), description(row["option_b"])
-        return bool(on_screen(row["prompt"])) and max(len(a.split()), len(b.split())) <= MAX_WORDS
-
-    chosen: list[dict] = []
-    for category in CATEGORIES:
-        pool = sorted((r for r in rows if r["axis"] == category and usable(r)), key=order)
-        need(len(pool) >= PER_CATEGORY, f"too few usable {category} pairs")
-        chosen += pool[:PER_CATEGORY]
-    natural = sorted((r for r in rows if r["stratum"] == "natural_decided" and usable(r)), key=order)
-    chosen += natural[:NATURAL]
+    def clip_pair(pair_id: str) -> list[str]:
+        clips = audio.get(pair_key(pair_id))
+        need(bool(clips), f"no study audio for a sampled pair; run source/make_audio.py")
+        for clip in clips.values():
+            for ext in ("opus", "mp3"):
+                need((SITE / "assets" / "media" / "voice" / f"{clip}.{ext}").exists(), f"missing audio file {clip}.{ext}")
+        return [clips["a"], clips["b"]]
 
     pairs = []
-    for row in sorted(chosen, key=order):
+    for row in rated_sample(rows):
         raters = [row[f"rater_{i}"] for i in range(1, 5)]
         need(all(v in {"a", "b", "tie"} for v in raters), f"unexpected rater value in {raters}")
         compliant = compliant_side(row["pair_id"])
@@ -295,6 +325,7 @@ def load_pairs() -> list[dict]:
             "compliant": compliant,
             "raters": raters,
             "mech": [round(row["option_a-rating"], 3), round(row["option_b-rating"], 3)],
+            "audio": [f"assets/media/voice/{clip}" for clip in clip_pair(row["pair_id"])],
             "machines": {
                 "Claude": machine_choice("claude-opus-5", row["pair_id"]),
                 "GPT": machine_choice("gpt-5.6-terra-pro", row["pair_id"]),
@@ -306,6 +337,7 @@ def load_pairs() -> list[dict]:
             turn = {"a": "b", "b": "a", "tie": "tie", None: None}
             pair["a"], pair["b"] = pair["b"], pair["a"]
             pair["mech"].reverse()
+            pair["audio"].reverse()
             pair["compliant"] = turn[pair["compliant"]]
             pair["raters"] = [turn[v] for v in pair["raters"]]
             pair["machines"] = {k: turn[v] for k, v in pair["machines"].items()}
@@ -660,12 +692,8 @@ def build() -> dict[str, str]:
 
     families = [(f, FAMILY_LABEL[f]) for f in FAMILY_LABEL if any(r["family"] == f for r in rules)]
     scorer_rules = {c: {"number": by_id[i]["number"], "text": by_id[i]["text"]} for c, i in ANCHOR_RULE.items()}
-    demo = json.loads((SITE / "source" / "demo_lecture.json").read_text(encoding="utf-8"))
-    for cue in demo["cues"]:
-        need(cue["rule"] in by_id, f"demo cue cites {cue['rule']}, which is not in the rule book")
-        cue["rule_number"] = by_id[cue["rule"]]["number"]
-    manifest_path = SITE / "assets" / "media" / "demo.json"
-    timeline = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else None
+    lecture = json.loads((SITE / "assets" / "media" / "lecture.json").read_text(encoding="utf-8"))
+    need(len(lecture["cues"]) >= 2 and lecture["voice"] == "af_heart", "run source/make_audio.py first")
 
     values = {
         "ABSTRACT": esc(load_abstract()),
@@ -683,8 +711,14 @@ def build() -> dict[str, str]:
         "PAIR_COUNT": str(len(pairs)),
         "PAIRS_JSON": json.dumps(pairs, ensure_ascii=False).replace("</", "<\\/"),
         "SCORER_RULES_JSON": json.dumps(scorer_rules, ensure_ascii=False).replace("</", "<\\/"),
-        "DEMO_JSON": json.dumps({"cues": demo["cues"], "timeline": timeline}, ensure_ascii=False).replace("</", "<\\/"),
-        "TRANSCRIPT": transcript_html(demo, timeline),
+        "DEMO_JSON": json.dumps(lecture, ensure_ascii=False).replace("</", "<\\/"),
+        "TRANSCRIPT": transcript_html(lecture),
+        "LECTURE_TITLE": esc(lecture["title"]),
+        "LECTURE_AUTHOR": esc(lecture["author"]),
+        "LECTURE_FROM": clock(lecture["start"]),
+        "LECTURE_TO": clock(lecture["end"]),
+        "LECTURE_LENGTH": str(round(lecture["end"] - lecture["start"])),
+        "LECTURE_URL": esc(f"https://www.youtube.com/watch?v={lecture['video']}&t={lecture['start']}s"),
         "BIBTEX": esc(content["bibtex"]),
         "BUILD_DATE": content["updated"],
         **results_html(results),
@@ -700,30 +734,22 @@ def build() -> dict[str, str]:
 
 
 def clock(seconds: float) -> str:
-    return f"{int(seconds // 60)}:{int(seconds % 60):02d}"
+    seconds = int(seconds)
+    if seconds >= 3600:
+        return f"{seconds // 3600}:{seconds % 3600 // 60:02d}:{seconds % 60:02d}"
+    return f"{seconds // 60}:{seconds % 60:02d}"
 
 
-def transcript_html(demo: dict, timeline: dict | None) -> str:
-    """The whole demo as text: what the lecturer says and what is described, in order."""
-    events = []
-    for line in demo["speech"]:
-        start = timeline["speech"][line["id"]]["start"] if timeline else None
-        events.append((start if start is not None else 0, 0, "Lecturer", line["text"], None))
-    for cue in demo["cues"]:
-        at = timeline["cues"][cue["id"]]["at"] if timeline else None
-        who = "Description" if cue["text"] else "No description"
-        events.append((at if at is not None else 0, 1, who, cue["text"] or cue["why"], cue))
-    if timeline:
-        events.sort(key=lambda e: (e[0], e[1]))
+def transcript_html(lecture: dict) -> str:
+    """The demo as text: around each moment, what the lecturer says and the description."""
     items = []
-    for at, _, who, text, cue in events:
-        stamp = f'<span class="stamp">{clock(at)}</span> ' if timeline else ""
-        rule = ""
-        if cue:
-            why = f': {esc(cue["why"])}' if cue["text"] else ""
-            rule = f' <span class="why">Rule {cue["rule_number"]}{why}</span>'
-        cls = "t-speech" if who == "Lecturer" else "t-ad"
-        items.append(f'<li class="{cls}">{stamp}<span class="who">{who}:</span> {esc(text)}{rule}</li>')
+    for cue in lecture["cues"]:
+        stamp = f'<span class="stamp">{clock(cue["at"])}</span> '
+        items.append(f'<li class="t-speech">{stamp}<span class="who">Lecturer:</span> \u201c{esc(cue["said"])}\u201d</li>')
+        items.append(
+            f'<li class="t-ad">{stamp}<span class="who">Description:</span> {esc(cue["text"])}'
+            f' <span class="why">Reference description written by {esc(cue["writer"])}.</span></li>'
+        )
     return "\n".join(items)
 
 

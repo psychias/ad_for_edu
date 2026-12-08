@@ -5,7 +5,7 @@ The source and the built files of <https://psychias.github.io/ad_for_edu/>, the 
 and Learner Preferences* ([arXiv 2610.17042](https://arxiv.org/abs/2610.17042)).
 
 The page is plain HTML, CSS and JavaScript with no framework and no build tool beyond one Python
-script. It loads nothing from other sites. GitHub Pages serves this branch from its root.
+script. It loads nothing from other sites, except the demo lecture from YouTube after the visitor presses Play. GitHub Pages serves this branch from its root.
 
 It is written for screen-reader and low-vision use first. See [ACCESSIBILITY.md](ACCESSIBILITY.md)
 for what that means in practice, what has been tested, and how to walk through it with NVDA or
@@ -22,7 +22,7 @@ assets/js/rater.js            "Rate descriptions yourself"
 assets/js/scorer.js           the mechanical mode of AD4Edu-Eval, ported from Python
 assets/js/rules.js            filters for the rule list
 assets/js/charts.js           charts drawn from the tables on the page
-assets/media/                 the demo clip, its description audio and caption tracks
+assets/media/                 the lecture demo's descriptions and the raters' study recordings
 assets/fonts/                 Atkinson Hyperlegible Next and Mono (SIL Open Font License)
 assets/img/paper/             the paper's figures, rendered from the paper source with their alt text and captions
 data/*.json                   what the build extracted, for inspection and reuse
@@ -37,7 +37,7 @@ tests/                        checks; see below
 python source/make_figures.py     # renders the paper's figures to assets/img/paper/ (needs PyMuPDF, Pillow)
 python source/build.py            # writes index.html, 404.html and data/*.json
 python source/build.py --check    # fails if the committed files are out of date
-python source/make_demo_video.py  # re-renders the demo clip (needs ffmpeg; synthesis needs Windows)
+python source/make_audio.py       # lecture-demo descriptions in the rating tool's voice; the raters' study recordings
 ```
 
 The build reads three things that are not in this branch, and expects them next to this checkout
@@ -65,16 +65,21 @@ Nothing on the page is typed in from memory:
 - Every figure quoted in the prose is listed in `source/content.json` and must occur in the paper
   source, or the build fails.
 
-## The demo clip
+## The demos and their audio
 
-`source/demo_lecture.json` is the script of a 28-second lecture written for this page: what the
-lecturer says, and the description (or the decision to stay silent) at each pause, with the rule it
-applies. `source/make_demo_video.py` draws the slides, synthesises the voices and assembles the
-video. No lecture recording is used anywhere on the site.
+The lecture demo plays one minute of a corpus lecture (`source/lecture_demo.json`) from its
+YouTube upload, through the privacy-enhanced player, and only once the visitor presses Play. No
+lecture video is copied into this site. The three descriptions are reference descriptions read
+from the AD4Edu-SFT release by id, spoken with the rating tool's own synthesiser and voice
+(Kokoro, `af_heart`).
 
-The voices are the one English voice that ships with Windows, with the describer lowered in pitch.
-To use recorded voices, put `<id>.wav` files in `source/voice/` (the ids are those in the JSON) and
-run the script again.
+The rating demo plays the recordings the four raters heard: `source/make_audio.py` takes them
+from the study build of the rating tool (build `12b81f9e`), checks that each text matches the
+release, and writes them to `assets/media/voice/` as Opus with an MP3 copy. Nothing is
+synthesised again for it.
+
+`make_audio.py` needs ffmpeg and the rating tool's Kokoro set-up, and reads
+`../annotation_tool_for_blv` (or `AD4EDU_TOOL`) and `../data_anon/AD4Edu-SFT` (or `AD4EDU_SFT`).
 
 ## Tests
 

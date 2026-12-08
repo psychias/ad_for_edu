@@ -155,19 +155,18 @@
   var form = doc.getElementById("scorer"), out = doc.getElementById("score-result");
   if (!form || !out) return;
   var rules = JSON.parse(doc.getElementById("scorer-rules").textContent);
-  var demo = global.AD4EDU.demo;
 
   var SLIDE = {
     chart: "The market for coffee. Price (CHF per kg). Quantity (tonnes). Demand. Supply. Equilibrium (P = 20, Q = 80). A chart of price against quantity; the demand line falls, the supply line rises, and the two lines cross at one point.",
     math: "The two curves as equations. Demand: Q = 120 - 2P. Supply: Q = 4P. P* = 20, Q* = 80. The last line is highlighted."
   };
   var presets = [
-    { label: "Pointing, as in the demo: names what is pointed at", text: demo ? demo.cues[1].text : "", slide: SLIDE.chart, pause: 0.7 },
+    { label: "Pointing: names what is pointed at", text: "The point where the two lines cross, labeled equilibrium: price 20, quantity 80.", slide: SLIDE.chart, pause: 0.7 },
     { label: "Pointing: describes the gesture instead", text: "The cursor is pointing at this spot here, as you can see.", slide: SLIDE.chart, pause: 0.7 },
-    { label: "Chart, as in the demo", text: demo ? demo.cues[0].text : "", slide: SLIDE.chart, pause: 0.6 },
+    { label: "Chart: type, measure and trend", text: "A chart of price against quantity. The demand line falls from left to right, the supply line rises, and they cross once.", slide: SLIDE.chart, pause: 0.6 },
     { label: "Chart: talks about the slide and judges it", text: "This slide shows a beautiful chart that was drawn to explain how you find the price.", slide: SLIDE.chart, pause: 0.6 },
     { label: "Chart: far too long for the moment", text: "A chart of price against quantity. The demand line falls from the upper left to the lower right, which means that as the price of coffee rises people buy less of it, and the supply line rises from the lower left to the upper right, which means that as the price rises producers bring more coffee to the market, and the two lines cross at exactly one point in the middle of the chart, where the price is twenty francs per kilogram and the quantity is eighty tonnes, and that crossing point carries a label that reads equilibrium, with the price and the quantity written next to it in brackets.", slide: SLIDE.chart, pause: 0.6 },
-    { label: "Equation, as in the demo", text: demo ? demo.cues[3].text : "", slide: SLIDE.math, pause: 0.6 }
+    { label: "Equation: read aloud", text: "Demand: Q equals 120 minus 2 P. Supply: Q equals 4 P. The highlighted last line: P star equals 20, Q star equals 80.", slide: SLIDE.math, pause: 0.6 }
   ];
   var select = doc.getElementById("score-preset"), text = doc.getElementById("score-text"),
       slide = doc.getElementById("score-slide"), pause = doc.getElementById("score-pause"),

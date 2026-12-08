@@ -1,0 +1,12 @@
+{
+  "note": "The lecture demo: one minute of a corpus lecture, played from its YouTube upload, with three of the paper's reference descriptions spoken at their moments. The descriptions are read from the AD4Edu-SFT release by output_id; nothing here is typed in.",
+  "lecture": "anat-1__EQQLej9EoTY",
+  "video": "EQQLej9EoTY",
+  "start": 2736,
+  "end": 2795,
+  "cues": [
+    "anat-1__EQQLej9EoTY#0108::gemini-3.1-pro-or",
+    "anat-1__EQQLej9EoTY#0112::gemini-3.1-pro-or",
+    "anat-1__EQQLej9EoTY#0116::gemini-3.1-pro-or"
+  ]
+}

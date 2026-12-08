@@ -1,0 +1,40 @@
+{
+ "video": "EQQLej9EoTY",
+ "start": 2736,
+ "end": 2795,
+ "title": "Anatomy & Physiology Chapter 3 Part D Lecture",
+ "author": "Fuzail Majoo",
+ "voice": "af_heart",
+ "cues": [
+  {
+   "id": "780c66d387cf2c88",
+   "at": 2742.0,
+   "type": "table",
+   "text": "A table maps mRNA codons to amino acids, organized in a grid by the first letter on the left, second on top, and third on the right.",
+   "writer": "Gemini 3.1 Pro",
+   "said": "it helps protect against transcription errors So over here this is when we're talking about these codes and how they translate into these amino acids this is what we're talking about This table it helps students learn which amino acid the codons in the mRNA what the amino acids that they code for So for example I'm just going to pick three letters at random If on the mRNA you found A C A Okay I'm going to say Let's see what that codes for So the way that you use it is this This over here you use the first letters I said A C A So here's A Then I said C So C is over here So now we have A C over here The final letter I said was A So A C A you're going to see A is",
+   "audio": "assets/media/lecture/780c66d387cf2c88.mp3",
+   "seconds": 9.26
+  },
+  {
+   "id": "0c30bef01516eee6",
+   "at": 2774.0,
+   "type": "pointing",
+   "text": "In the codon table, the row for first letter A, then the column for second letter C.",
+   "writer": "Gemini 3.1 Pro",
+   "said": "Let's see what that codes for So the way that you use it is this This over here you use the first letters I said A C A So here's A Then I said C",
+   "audio": "assets/media/lecture/0c30bef01516eee6.mp3",
+   "seconds": 4.95
+  },
+  {
+   "id": "c9eb30cb4297a4e4",
+   "at": 2787.0,
+   "type": "pointing",
+   "text": "The A C A codon for Threonine.",
+   "writer": "Gemini 3.1 Pro",
+   "said": "letter I said was A So A C A you're going to see A is over here So",
+   "audio": "assets/media/lecture/c9eb30cb4297a4e4.mp3",
+   "seconds": 1.86
+  }
+ ]
+}

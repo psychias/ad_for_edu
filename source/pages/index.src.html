@@ -93,11 +93,12 @@
     <h2 class="sr-only" id="demo-h">Demo: a lecture with audio descriptions</h2>
     <div class="player" id="player">
       <div class="stage" id="stage">
-        <video id="lecture" controls preload="metadata" playsinline poster="assets/media/poster.png" aria-label="Demo lecture: the market for coffee">
-          <source src="assets/media/demo.mp4" type="video/mp4">
-          <track kind="captions" src="assets/media/captions.vtt" srclang="en" label="Lecturer, captions">
-          <track kind="descriptions" src="assets/media/descriptions.vtt" srclang="en" label="Descriptions">
-        </video>
+        <div class="yt" id="yt">
+          <div class="yt-placeholder" id="yt-placeholder">
+            <p>A minute of a real lecture from the corpus: <cite>{{LECTURE_TITLE}}</cite> by {{LECTURE_AUTHOR}}, {{LECTURE_FROM}} to {{LECTURE_TO}}. The lecturer explains the genetic code table and points at it while saying <q>C is over here</q>.</p>
+            <p>The video plays from YouTube and loads only when you press Play. <a href="{{LECTURE_URL}}">Watch this part on YouTube</a>.</p>
+          </div>
+        </div>
         <p class="ad-bar" id="ad-bar" hidden></p>
         <audio id="ad-audio" preload="none"></audio>
         <p class="sound-only" id="sound-only" hidden>Picture hidden.</p>
@@ -107,7 +108,7 @@
           <button type="button" class="btn" id="play">Play the lecture</button>
           <button type="button" class="btn btn-light" id="restart">Start again</button>
           <button type="button" class="btn btn-light" id="continue" hidden>Continue the lecture</button>
-          <span class="clock" id="clock">0:00 of 0:28</span>
+          <span class="clock" id="clock">0:00 of {{LECTURE_LENGTH}} s</span>
         </div>
         <div class="bar" aria-hidden="true"><div class="bar-fill" id="bar-fill"></div></div>
         <div class="options">
@@ -134,13 +135,13 @@
         <p class="status" id="player-status">Descriptions are on.</p>
       </div>
     </div>
-    <p class="teaser-caption">A 28-second lecture made for this page. The lecturer points at a chart and says <q>this point here</q>, reads three bullets aloud, and shows an equation without reading it. With descriptions on, each one is spoken in the pause it belongs to; after the bullets the standard asks for silence.</p>
+    <p class="teaser-caption">With descriptions on, three of the paper's reference descriptions are spoken at their moments, in the voice the blind and low-vision raters heard in the study. Play it once with descriptions off to hear what a listener misses.</p>
     <details class="transcript-box">
       <summary>Read the clip as text</summary>
       <ol class="transcript">
 {{TRANSCRIPT}}
       </ol>
-      <p class="small">The voices are synthetic and the slides were drawn for this page.</p>
+      <p class="small">The lecture is played from YouTube and belongs to its author. The descriptions are reference descriptions from the AD4Edu-SFT release; the transcript lines are from the corpus.</p>
     </details>
   </div>
 </section>
@@ -291,7 +292,7 @@
 <section class="alt" id="rate" aria-labelledby="rate-h">
   <div class="container">
     <h2 id="rate-h">Rate descriptions yourself</h2>
-    <p class="text">These are {{PAIR_COUNT}} of the 400 pairs the raters judged: four for each rule category and six natural pairs. Choose the description you would rather hear. The result shows which one follows the standard and what the four raters chose.</p>
+    <p class="text">These are {{PAIR_COUNT}} of the 400 pairs the raters judged: four for each rule category and six natural pairs. Each description plays in the recording the raters heard in the study. Choose the one you would rather hear. The result shows which one follows the standard and what the four raters chose.</p>
 
     <div class="rater box" id="rater" hidden>
       <p class="progress" id="rater-progress"></p>
@@ -301,12 +302,12 @@
         <div class="side">
           <h3 id="side-a-h">Description A</h3>
           <p class="desc" id="desc-a"></p>
-          <button type="button" class="btn btn-light btn-small" id="speak-a" hidden>Speak A</button>
+          <button type="button" class="btn btn-light btn-small" id="speak-a" hidden>Play A</button>
         </div>
         <div class="side">
           <h3 id="side-b-h">Description B</h3>
           <p class="desc" id="desc-b"></p>
-          <button type="button" class="btn btn-light btn-small" id="speak-b" hidden>Speak B</button>
+          <button type="button" class="btn btn-light btn-small" id="speak-b" hidden>Play B</button>
         </div>
       </div>
       <form id="rater-form">
@@ -325,7 +326,7 @@
       <p class="status" id="rater-tally"></p>
       <details class="help">
         <summary>Keyboard shortcuts</summary>
-        <p><kbd>1</kbd> and <kbd>2</kbd> speak description A and B with the browser's voice. <kbd>A</kbd>, <kbd>B</kbd> and <kbd>E</kbd> choose A, B or equal. <kbd>N</kbd> goes to the next pair once the result is shown. The keys work while the focus is inside this demo and can be switched off under Display.</p>
+        <p><kbd>1</kbd> and <kbd>2</kbd> play description A and B, <kbd>0</kbd> stops playback. <kbd>A</kbd>, <kbd>B</kbd> and <kbd>E</kbd> choose A, B or equal. <kbd>N</kbd> goes to the next pair once the result is shown. The keys work while the focus is inside this demo and can be switched off under Display.</p>
       </details>
     </div>
 
@@ -396,7 +397,7 @@
   <div class="container">
     <p>The slides in the example moments and in the player and tool screenshots are reproduced from the lecture recordings; their copyright remains with their publishers.</p>
     <p id="accessibility">This page works with a screen reader and without JavaScript, plays nothing on its own, and has high-contrast and large-text settings under Display. It has been tested automatically, not yet with blind or low-vision users; see the <a href="https://github.com/psychias/ad_for_edu/blob/gh-pages/ACCESSIBILITY.md">accessibility notes</a> and <a href="https://github.com/psychias/ad_for_edu/issues">report a barrier</a>.</p>
-    <p>Last updated {{BUILD_DATE}}. No tracking and no requests to other sites.</p>
+    <p>Last updated {{BUILD_DATE}}. No tracking. Apart from the lecture video, which loads from YouTube when you press Play, nothing is requested from other sites.</p>
   </div>
 </footer>
 

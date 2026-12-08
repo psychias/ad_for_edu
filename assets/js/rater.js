@@ -28,6 +28,7 @@
   function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
 
   function show() {
+    if (typeof stopPlayback === "function") stopPlayback();
     var pair = pairs[index];
     answered = false;
     progress.textContent = "Pair " + (index + 1) + " of " + pairs.length;
@@ -113,19 +114,20 @@
   });
 
   /* The browser's own voice, only on request. A screen-reader user can leave it alone. */
-  var synth = window.speechSynthesis;
-  function speak(text) {
-    synth.cancel();
-    var utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = "en";
-    synth.speak(utterance);
+  var player = new Audio();
+  var ext = player.canPlayType && player.canPlayType('audio/ogg; codecs="opus"') ? ".opus" : ".mp3";
+  function playSide(side) {
+    player.pause();
+    player.src = pairs[index].audio[side] + ext;
+    player.currentTime = 0;
+    var started = player.play();
+    if (started && started.catch) started.catch(function () { A.announce("The recording could not be played."); });
   }
-  if (synth && window.SpeechSynthesisUtterance) {
-    speakA.hidden = false; speakB.hidden = false;
-    speakA.addEventListener("click", function () { speak(pairs[index].a); });
-    speakB.addEventListener("click", function () { speak(pairs[index].b); });
-    window.addEventListener("pagehide", function () { synth.cancel(); });
-  }
+  function stopPlayback() { player.pause(); }
+  speakA.hidden = false; speakB.hidden = false;
+  speakA.addEventListener("click", function () { playSide(0); });
+  speakB.addEventListener("click", function () { playSide(1); });
+  window.addEventListener("pagehide", stopPlayback);
 
   /* Single-key shortcuts, as in the tool the raters used: only inside this demo, never in a
      text field, never with a modifier, and off when the display setting says so. */
@@ -135,8 +137,9 @@
     var target = event.target, tag = target.tagName;
     if (tag === "TEXTAREA" || tag === "SELECT" || (tag === "INPUT" && target.type !== "radio")) return;
     var key = event.key.toLowerCase(), choice = { a: "a", b: "b", e: "tie" }[key];
-    if (key === "1" && !speakA.hidden) { speakA.click(); event.preventDefault(); }
-    else if (key === "2" && !speakB.hidden) { speakB.click(); event.preventDefault(); }
+    if (key === "0") { stopPlayback(); event.preventDefault(); }
+    else if (key === "1") { speakA.click(); event.preventDefault(); }
+    else if (key === "2") { speakB.click(); event.preventDefault(); }
     else if (choice && !answered) {
       var input = form.querySelector('input[name="choice"][value="' + choice + '"]');
       input.checked = true;
