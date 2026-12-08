@@ -24,6 +24,7 @@ assets/js/rules.js            filters for the rule list
 assets/js/charts.js           charts drawn from the tables on the page
 assets/media/                 the demo clip, its description audio and caption tracks
 assets/fonts/                 Atkinson Hyperlegible Next and Mono (SIL Open Font License)
+assets/img/paper/             the paper's figures, rendered from the paper source with their alt text and captions
 data/*.json                   what the build extracted, for inspection and reuse
 demo/rating-tool.html         a practice build of the rating tool with one made-up item
 source/                       templates, the build script, the demo lecture script
@@ -33,6 +34,7 @@ tests/                        checks; see below
 ## Building
 
 ```bash
+python source/make_figures.py     # renders the paper's figures to assets/img/paper/ (needs PyMuPDF, Pillow)
 python source/build.py            # writes index.html, 404.html and data/*.json
 python source/build.py --check    # fails if the committed files are out of date
 python source/make_demo_video.py  # re-renders the demo clip (needs ffmpeg; synthesis needs Windows)
@@ -56,7 +58,10 @@ Nothing on the page is typed in from memory:
   screen summary, the category, the four pseudonymous rater choices, the two machine choices and the
   mechanical scores are kept. Transcript, slide text and every identifier are dropped, and the build
   fails if any of them reaches the output.
-- The tables are parsed from the paper's own `tables/*.tex` and `appendix_F.tex`.
+- The tables are parsed from the paper's own `tables/*.tex`, `appendix_D.tex` and `appendix_F.tex`,
+  and the abstract from `preprint.tex`.
+- The figures, their alt text and their captions come from the paper's `figures/*.tex` wrappers.
+  Figures that show a lecture slide keep the paper's credit, and the footer repeats it.
 - Every figure quoted in the prose is listed in `source/content.json` and must occur in the paper
   source, or the build fails.
 

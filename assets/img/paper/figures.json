@@ -1,0 +1,137 @@
+{
+ "pipeline": {
+  "src": "assets/img/paper/pipeline.jpg",
+  "width": 1920,
+  "height": 1019,
+  "alt": "Four-panel pipeline diagram. Panel a: lecture recordings are collected from the LPM and M3AV datasets across six subjects. Panel b: each recording is processed with slide OCR, word-level ASR, and speech-gap segmentation. Panel c: candidate visual events from OCR deltas, frame changes, and speech gaps are classified by a VLM into pedagogical moment types or rejected. Panel d: for each retained moment, the moment type, keyframes, slide OCR, transcript window, and pause length are passed to multiple VLMs, which write an audio description or stay silent.",
+  "title": "Corpus construction and AD generation pipeline",
+  "caption": ". (a) Lecture recordings are collected from LPM and M3AV datasets, covering six academic subjects. (b) Each recording is processed with slide OCR, word-level ASR, and speech-gap segmentation to obtain temporally aligned multimodal information. (c) Candidate visual events are proposed from OCR deltas, frame changes, and speech gaps, and a VLM classifier assigns each candidate a pedagogically meaningful moment type or rejects it. (d) For each retained moment, the moment type, keyframes, slide OCR, transcript window, and pause length are provided as generation context to multiple VLMs, which either produce an audio description or decide to remain silent.",
+  "credit": false
+ },
+ "moment-anatomy-1": {
+  "src": "assets/img/paper/moment-anatomy-1.jpg",
+  "width": 1600,
+  "height": 815,
+  "alt": "Five stills of an anatomy slide showing a labeled diagram of the chest cavity, with a cursor pointing to the top, middle, and bottom of the sternum. Below, the transcript window with the classifier's reason, and the on-screen description.",
+  "title": "A pointing moment from an anatomy lecture (LPM)",
+  "caption": "On a labeled diagram of the chest cavity, the cursor points in turn to the top, middle, and bottom of the sternum while the lecturer names the manubrium, the body, and the xiphoid process and then contrasts the two lungs. The parts are named, but their positions are given only as “over here”, and the two lungs only as “this lung” and “the lung over here”, so a listener needs the visual channel to know which side is meant. The slide is reproduced from the lecture recording; its copyright remains with its publisher.",
+  "credit": true
+ },
+ "moment-anatomy-2": {
+  "src": "assets/img/paper/moment-anatomy-2.jpg",
+  "width": 1600,
+  "height": 815,
+  "alt": "Five stills of an anatomy slide showing a diagram of the hypothalamus and the posterior pituitary, with a cursor moving down the connecting stalk. Below, the transcript window with the classifier's reason, and the on-screen description.",
+  "title": "A pointing moment from an anatomy lecture (LPM)",
+  "caption": "On a diagram of the hypothalamus and the pituitary gland, the cursor traces the path of the neurons from the hypothalamus down the infundibulum into the posterior pituitary. The lecturer speaks of hormones being sent “down their axons” without naming the structures the cursor passes, so the path is available only visually. The slide is reproduced from the lecture recording; its copyright remains with its publisher.",
+  "credit": true
+ },
+ "moment-biology": {
+  "src": "assets/img/paper/moment-biology.jpg",
+  "width": 1600,
+  "height": 815,
+  "alt": "Five stills of a biology slide titled Population Growth, with a plant diagram and a sun icon and a cursor circling a pea pod on the plant; the last still shows the next slide, a bulleted list. Below, the transcript window with the classifier's reason, and the on-screen description.",
+  "title": "A pointing moment from a biology lecture (LPM)",
+  "caption": "On a slide about limits to population growth, the cursor circles the pea pod on the plant diagram while the lecturer explains that net primary productivity overstates carrying capacity. The speech never names what is circled, so a listener needs the visual channel to know which part of the diagram is meant. The slide is reproduced from the lecture recording; its copyright remains with its publisher.",
+  "credit": true
+ },
+ "moment-math-1": {
+  "src": "assets/img/paper/moment-math-1.jpg",
+  "width": 1600,
+  "height": 815,
+  "alt": "Three stills of handwritten lecture notes on the geometry of surfaces, showing two surfaces glued into a connected sum with a red circle at the glued boundary, and a lecturer webcam inset. Below, the transcript window with the classifier's reason, and the on-screen description.",
+  "title": "A pointing moment from a mathematics lecture (M3AV)",
+  "caption": "On handwritten notes on the geometry of surfaces, the lecturer points to the red circle marking the glued boundary of the connected sum $X#Y$ while explaining that the operation depends on the orientation with which the boundary circles are glued. The phrase “the new glue points here” is resolvable only from the pointing. The notes are reproduced from the lecture recording; their copyright remains with their publisher.",
+  "credit": true
+ },
+ "moment-math-2": {
+  "src": "assets/img/paper/moment-math-2.jpg",
+  "width": 1600,
+  "height": 815,
+  "alt": "Five stills of a plot of Lorenz curves with no text on the slide, a lecturer webcam inset, and handwritten marks added near the curves. Below, the transcript window with the classifier's reason, and the on-screen description.",
+  "title": "A pointing moment from a mathematics lecture (M3AV)",
+  "caption": "On a plot of Lorenz curves that carries no text, the lecturer points to the curves while explaining that a small exponent $$ yields a very flat power-law distribution, in which a small fraction of the population holds a large fraction of the wealth. Because the slide has no text, neither the OCR nor the speech says which curve corresponds to which case; only the pointing does. The plot is reproduced from the lecture recording; its copyright remains with its publisher.",
+  "credit": true
+ },
+ "moment-ml": {
+  "src": "assets/img/paper/moment-ml.jpg",
+  "width": 1600,
+  "height": 815,
+  "alt": "Five stills of a machine-learning slide showing a Markov random field graphical model with a lecturer webcam inset, and a cursor circling the links between a Performance node and three evidence nodes. Below, the transcript window with the classifier's reason, and the on-screen description.",
+  "title": "A pointing moment from a machine-learning lecture (LPM)",
+  "caption": "On a slide showing a Markov random field over learning, performance, and emotion variables and their observable evidence, the cursor circles the links between the Performance node and its evidence nodes (correct answers, incorrect answers, and total goals) while the lecturer explains what each of these links models. Which links are meant is shown only by the cursor. The slide is reproduced from the lecture recording; its copyright remains with its publisher.",
+  "credit": true
+ },
+ "player-dna": {
+  "src": "assets/img/paper/player-dna.jpg",
+  "width": 1500,
+  "height": 936,
+  "alt": "Screenshot of the Lecture AD Player, twelve minutes into a lecture. The slide is titled Animation: Replication of DNA and holds a video frame in which DNA is drawn as a blue ladder whose rungs carry the paired bases T-A, C-G, T-A and C-G; the subtitle burnt into the video reads: In principle, copying DNA, a process called DNA replication, is very simple. A black bar across the foot of the slide carries the audio description in yellow: A ladder-shaped DNA molecule, with the base pairs A-T and C-G, is shown in a rectangular frame. Below are the transport controls, the elapsed time 12:10, and a settings row in which AD captions and High contrast are ticked and Lecturer captions is not.",
+  "title": "A description of an animation",
+  "caption": "Twelve minutes into the lecture an animation draws DNA as a ladder and spells out its base pairs. The player pauses on the frame it is describing and shows the description as a high-contrast caption across the foot of the slide, so the same text reaches a listener as synthesized speech and a sighted reader as text. The slide is reproduced from the lecture recording, and its copyright remains with its publisher.",
+  "credit": true
+ },
+ "player-anaphase": {
+  "src": "assets/img/paper/player-anaphase.jpg",
+  "width": 1500,
+  "height": 906,
+  "alt": "Screenshot of the player, twenty-one minutes into a lecture. The slide, headed Focus Figure 3.3-2b on mitosis, sets a fluorescence micrograph labeled Anaphase beside a drawing of a dividing cell in which spindle fibres draw two sets of daughter chromosomes towards opposite poles. A black bar across the foot of the slide carries the audio description in yellow: A micrograph shows chromosomes as blue rods, each composed of two sister chromatids, being pulled apart by microtubules toward opposite poles. Below are the transport controls and the elapsed time 21:30.",
+  "title": "A description of a micrograph",
+  "caption": "Twenty-one minutes in, a fluorescence micrograph of anaphase sits beside a drawing of the same stage. The description names what the micrograph shows and the direction the sister chromatids travel, rather than repeating the labels already printed on the slide. The slide is reproduced from the lecture recording, and its copyright remains with its publisher.",
+  "credit": true
+ },
+ "player-transcription": {
+  "src": "assets/img/paper/player-transcription.jpg",
+  "width": 1500,
+  "height": 965,
+  "alt": "Screenshot of the player, forty-two minutes into a lecture. The slide, Figure 3.31 Overview of stages of transcription, diagrams RNA polymerase transcribing a gene: the promoter region, the coding and template strands and the termination signal are labeled, initiation and elongation are drawn in turn, and an inset at the right enlarges the DNA-RNA hybrid. A black bar across the foot of the slide carries the audio description in yellow: A diagram shows a DNA double helix. A green arrow points from the DNA to a purple mRNA strand, labeled `Coding strand of gene'. Below are the transport controls and a settings row in which AD captions and High contrast are ticked and Lecturer captions is not.",
+  "title": "A description of a RNA diagram",
+  "caption": "Forty-two minutes in, the slide sets out every stage of transcription at once, from the promoter region to the termination signal, with an inset enlarging the DNA-RNA hybrid. The description reduces it to the double helix and the strand the arrow points to, which is as much as the pause allows. The slide is reproduced from the lecture recording, and its copyright remains with its publisher.",
+  "credit": true
+ },
+ "player-rough-er": {
+  "src": "assets/img/paper/player-rough-er.jpg",
+  "width": 1500,
+  "height": 950,
+  "alt": "Screenshot of the player, an hour into a lecture. The slide, Figure 3.33 Rough ER processing of proteins, follows a ribosome along the rough endoplasmic reticulum in five numbered steps, from the signal recognition particle docking at a receptor site to the finished protein leaving inside a transport vesicle bound for the Golgi apparatus. A black bar across the foot of the slide carries the audio description in yellow: The protein is enclosed within a protein-coated transport vesicle. The transport vesicles make their way to the Golgi apparatus, where further processing of the protein occurs. Below are the transport controls, the elapsed time 60:37, and a settings row in which AD captions and High contrast are ticked and Lecturer captions is not.",
+  "title": "A description an hour into the lecture",
+  "caption": "The slide follows a protein through the rough endoplasmic reticulum in five numbered steps. The description picks up the last of them, the finished protein leaving inside a transport vesicle bound for the Golgi apparatus. The slide is reproduced from the lecture recording, and its copyright remains with its publisher.",
+  "credit": true
+ },
+ "tool-help": {
+  "src": "assets/img/paper/tool-help.png",
+  "width": 1300,
+  "height": 1328,
+  "alt": "Screenshot of the top of the rating page. A heading reads AD4Edu listening study, with the line Part 1 of 1, 400 items, build 12b81f9e. Below are a text field labeled Your rater name or initials, a ticked checkbox labeled Keyboard shortcuts on, and two buttons, Save my answers now and Save straight back into this file. A green line reads Part 1 of 1, 400 items, 0 already answered. An expanded panel titled How this works, and the keyboard shortcuts explains in four paragraphs that the rater hears two spoken descriptions of the same lecture moment and picks the one that would serve a blind student better, then says in one line what decided it; that nothing plays by itself and the full text of every clip is on the page for screen-reader users; that answers are saved as the rater goes, in the browser and, on request, into the file itself; and that, when finished, the rater presses Save my answers now and sends back the small answers file it downloads.",
+  "title": "Page header and instructions of the rating tool",
+  "caption": "The header gives the part, the number of items, and the build identifier, and holds the rater-name field, the switch for single-key shortcuts, and the two save buttons; the progress line counts answered items. The expanded help panel states the task in the raters' own terms, that nothing plays by itself, that every clip's text is on the page, and how answers are saved and returned.",
+  "credit": false
+ },
+ "tool-shortcuts": {
+  "src": "assets/img/paper/tool-shortcuts.png",
+  "width": 1300,
+  "height": 1196,
+  "alt": "Screenshot of the second half of the help panel, under the heading Shortcuts. Two paragraphs explain that every shortcut is a single key that also works with Alt held down, because a screen reader in browse mode takes the plain key before the page sees it, and that plain keys are ignored while typing in the reason box and can be switched off with the checkbox at the top, while the Alt versions keep working. A three-column table lists key, alternative, and action: 1 or Alt+1 plays description A; 2 or Alt+2 plays description B; 3 or Alt+3 plays the context, if the build has context audio; 4 or Alt+4 plays the lecturer's own voice for this moment; 0 or Alt+0 stops whatever is playing; N or Alt+N saves the answer and goes to the next item; P or Alt+P goes back to the previous item; C or Alt+C jumps to the A or B choice; S or Alt+S saves the answers now; and Ctrl+Enter saves and goes to the next item from anywhere, including the reason box.",
+  "title": "Keyboard shortcuts, the second half of the help panel",
+  "caption": "Every shortcut is a single key with an Alt variant, because a screen reader in browse mode consumes plain keys before the page receives them. Plain keys are ignored while the rater types a reason and can be switched off, and Ctrl+Enter saves and advances from anywhere on the page.",
+  "credit": false
+ },
+ "tool-item": {
+  "src": "assets/img/paper/tool-item.jpg",
+  "width": 1300,
+  "height": 1840,
+  "alt": "Screenshot of the context block of item 1 of 400. Labels read Context, Subject: anatomy, and Moment type: chart. Below is the slide still, a textbook line chart titled A muscle's response to changes in stimulation frequency: tension on the vertical axis rises from zero to a single peak labeled Contraction and falls back, labeled Relaxation, over time in milliseconds from 0 to 300, with an arrow marking the Stimulus and a dashed line marking the maximal tension of a single twitch; the caption on the slide reads Single stimulus: single twitch. A paragraph headed Text on the slide repeats the slide's text as extracted automatically, with recognition errors. A paragraph headed The lecturer is saying gives the transcript around the moment, in which the lecturer explains graded muscle responses and the single twitch. Below are an audio player and a button labeled Play the lecturer's own voice.",
+  "title": "Lecture context of an item",
+  "caption": "Item 1 of 400 (anatomy, moment type chart) shows the slide still, the slide text as our OCR pipeline extracted it, recognition errors included, the lecturer's transcript around the moment, an audio player, and a button that plays the lecturer's own voice for the moment. The slide is reproduced from the lecture recording, and its copyright remains with its publisher.",
+  "credit": true
+ },
+ "tool-answer": {
+  "src": "assets/img/paper/tool-answer.png",
+  "width": 1300,
+  "height": 793,
+  "alt": "Screenshot of two boxes, Description A and Description B. Each holds an audio player, a Play button and a Stop button, and one line of text reading: model-generated description; text redacted here, see Appendix E.",
+  "title": "Descriptions and the answer",
+  "caption": "Bottom: the rater chooses between A, B, and “equally good, or I cannot tell”, writes one line on what decided it, and saves; the page refuses to advance without a choice and a reason. The footer states that the audio was synthesized locally and that the page contacts no server.",
+  "credit": false
+ }
+}

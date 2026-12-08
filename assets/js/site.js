@@ -1,4 +1,4 @@
-/* Shared behaviour: display settings, the one live region, the speech strip, copy button. */
+/* Shared behaviour: display settings, the one live region, figure viewers, copy button. */
 (function () {
   "use strict";
   var root = document.documentElement;
@@ -56,65 +56,40 @@
     form.addEventListener("submit", function (event) { event.preventDefault(); });
   }
 
-  /* ---- the speech strip: lecturer speech as blocks, pauses as gaps, descriptions as chips ---- */
   AD4EDU.demo = (function () {
     var node = $("demo-data");
     try { return node ? JSON.parse(node.textContent) : null; } catch (e) { return null; }
   })();
 
-  function el(tag, cls, text) {
-    var node = document.createElement(tag);
-    if (cls) node.className = cls;
-    if (text) node.textContent = text;
-    return node;
-  }
-
-  /* `extended` lays the clip out as it sounds when the lecture waits for each description. */
-  AD4EDU.strip = function (host, extended) {
-    var demo = AD4EDU.demo;
-    if (!host || !demo || !demo.timeline) return null;
-    var t = demo.timeline, shift = 0, total = t.duration, order = [];
-    var cues = demo.cues.map(function (cue) {
-      return { cue: cue, at: t.cues[cue.id].at, seconds: t.cues[cue.id].seconds };
-    }).sort(function (a, b) { return a.at - b.at; });
-    if (extended) cues.forEach(function (c) { total += c.seconds; });
-
-    host.textContent = "";
-    var adLane = el("div", "strip-lane strip-lane-ad"), speechLane = el("div", "strip-lane strip-lane-speech");
-    function pct(seconds) { return (seconds / total * 100) + "%"; }
-
-    var speech = Object.keys(t.speech).map(function (id) { return t.speech[id]; });
-    cues.forEach(function (c) { order.push({ at: c.at, hold: extended ? c.seconds : 0 }); });
-    function shifted(time) {
-      var add = 0;
-      order.forEach(function (o) { if (time > o.at) add += o.hold; });
-      return time + add;
+  /* ---- figure viewers: one figure at a time with Previous and Next. Without scripts every
+     figure is shown in turn, so nothing depends on this. ---- */
+  Array.prototype.forEach.call(document.querySelectorAll(".viewer"), function (viewer) {
+    var items = Array.prototype.slice.call(viewer.querySelectorAll(".viewer-list > li"));
+    if (items.length < 2) return;
+    var index = 0;
+    var nav = document.createElement("div"), prev = document.createElement("button"),
+        next = document.createElement("button"), count = document.createElement("span");
+    nav.className = "viewer-nav";
+    prev.type = next.type = "button";
+    prev.className = next.className = "btn btn-light btn-small";
+    prev.textContent = "Previous";
+    next.textContent = "Next";
+    count.className = "viewer-count";
+    nav.appendChild(prev); nav.appendChild(count); nav.appendChild(next);
+    viewer.appendChild(nav);
+    function show(i, announce) {
+      index = (i + items.length) % items.length;
+      items.forEach(function (item, k) { item.hidden = k !== index; });
+      count.textContent = (index + 1) + " of " + items.length;
+      if (announce) {
+        var title = items[index].querySelector("figcaption strong");
+        AD4EDU.announce("Figure " + (index + 1) + " of " + items.length + (title ? ": " + title.textContent : ""));
+      }
     }
-    speech.forEach(function (s) {
-      var block = el("div", "speech-block");
-      block.style.left = pct(shifted(s.start));
-      block.style.width = pct(s.end - s.start);
-      speechLane.appendChild(block);
-    });
-    cues.forEach(function (c) {
-      var silent = !c.cue.text;
-      var chip = el("div", "ad-chip" + (silent ? " silent" : ""), silent ? "silence" : (extended ? "description" : "AD"));
-      chip.style.left = pct(c.at + shift);
-      // On lecture time a description is a mark at its pause; its length only shows when the
-      // lecture waits for it.
-      chip.style.width = silent ? "5.2em" : (extended ? pct(Math.max(c.seconds, 1.2)) : "2.6em");
-      if (extended) shift += c.seconds;
-      adLane.appendChild(chip);
-    });
-    var label = el("div", "strip-label");
-    label.appendChild(el("span", "", "Top: descriptions. Bottom: the lecturer speaking."));
-    label.appendChild(el("span", "", extended ? "The lecture waits for each description" : "Lecture time"));
-    host.appendChild(adLane);
-    host.appendChild(speechLane);
-    host.appendChild(label);
-    return { total: total, shifted: shifted };
-  };
-  AD4EDU.strip($("hero-strip"), true);
+    prev.addEventListener("click", function () { show(index - 1, true); });
+    next.addEventListener("click", function () { show(index + 1, true); });
+    show(0, false);
+  });
 
   /* ---- copy the BibTeX entry ---- */
   var copy = $("copy-bibtex"), bibtex = $("bibtex");

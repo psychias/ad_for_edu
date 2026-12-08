@@ -26,7 +26,7 @@ WCAG 2.2 level AA.
 
 **For low-vision users**
 
-- Display settings, the second stop in the tab order: four colour themes (light, dark, yellow on
+- Display settings, behind the "Display" button at the top right (the second stop in the tab order): four colour themes (light, dark, yellow on
   black, black on white), four text sizes up to 200%, and wide line spacing. The choice is saved in
   the browser. Dark mode, increased contrast, forced colours and reduced motion set in the operating
   system are followed.

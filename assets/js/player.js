@@ -24,7 +24,7 @@
   }).sort(function (a, b) { return a.at - b.at; });
 
   var holding = null;      // the cue the lecture is waiting for
-  var strip = null, head = null;
+  var fill = $("bar-fill");
 
   function option(name) {
     var input = controls.querySelector('input[name="' + name + '"]:checked');
@@ -38,16 +38,9 @@
     seconds = Math.max(0, Math.floor(seconds));
     return Math.floor(seconds / 60) + ":" + ("0" + (seconds % 60)).slice(-2);
   }
-  function drawStrip() {
-    strip = A.strip($("player-strip"), false);
-    head = document.createElement("div");
-    head.className = "playhead";
-    $("player-strip").appendChild(head);
-    tick();
-  }
   function tick() {
     clock.textContent = mmss(video.currentTime) + " of " + mmss(Math.round(timeline.duration));
-    if (head && strip) head.style.left = (video.currentTime / strip.total * 100) + "%";
+    if (fill) fill.style.width = Math.min(100, video.currentTime / timeline.duration * 100) + "%";
   }
   function label() {
     play.textContent = video.paused && !holding ? (video.currentTime > 0.2 && !video.ended ? "Resume the lecture" : "Play the lecture") : "Pause";
@@ -170,6 +163,6 @@
   video.setAttribute("tabindex", "-1");
   Array.prototype.forEach.call(video.textTracks || [], function (track) { track.mode = "hidden"; });
   controls.hidden = false;
-  drawStrip();
+  tick();
   label();
 })();

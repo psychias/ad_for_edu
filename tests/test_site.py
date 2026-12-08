@@ -128,8 +128,18 @@ def privacy() -> None:
     for pair in pairs:
         check(set(pair["raters"]) <= {"a", "b", "tie"} and len(pair["raters"]) == 4, "rater field is not four pseudonymous choices")
     media = [p for p in (SITE / "assets").rglob("*") if p.suffix.lower() in {".jpg", ".jpeg", ".png", ".mp4", ".mp3", ".webm"}]
+    # The synthetic demo clip, and the paper's own figures as listed in figures.json (each with
+    # alt text, and a credit where it shows a lecture slide). Nothing else.
+    figures = json.loads((SITE / "assets" / "img" / "paper" / "figures.json").read_text(encoding="utf-8"))
     allowed = {"demo.mp4", "poster.png", "d1.mp3", "d2.mp3", "d4.mp3", "og.png"}
+    allowed |= {Path(f["src"]).name for f in figures.values()}
     check({p.name for p in media} <= allowed, f"unexpected media file: {sorted({p.name for p in media} - allowed)}")
+    html = (SITE / "index.html").read_text(encoding="utf-8")
+    for key, fig in figures.items():
+        check(len(fig["alt"]) > 40, f"figure {key} has no alt text")
+        if fig["src"] in html:
+            check(f'alt="' in html.split(fig["src"], 1)[1][:400], f"figure {key} is shown without alt text")
+    check("copyright remains with their publishers" in html, "the page does not credit the slides it shows")
 
 
 def luminance(colour: str) -> float:

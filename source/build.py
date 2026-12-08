@@ -160,33 +160,48 @@ def split_citation(raw: str) -> dict:
 
 
 def rules_html(rules: list[dict]) -> str:
+    """The rule list: number, text, one plain line of facts, and the sources on request."""
     items = []
     for r in rules:
-        chips = [
-            f'<span class="chip">{esc(FAMILY_LABEL[r["family"]])}</span>',
-            f'<span class="chip">{"Documented in a cited source" if r["tag"] == "DOC" else "Provisional, with a recorded basis"}</span>',
-            f'<span class="chip">{esc(ROUTE_LABEL[r["route"]])}</span>',
+        facts = [
+            FAMILY_LABEL[r["family"]],
+            "documented in a cited source" if r["tag"] == "DOC" else "provisional",
+            ROUTE_LABEL[r["route"]].lower(),
         ]
         if r["verdict"]:
-            chips.append(f'<span class="chip chip-review">Reviewer: {esc(r["verdict"])}</span>')
+            facts.append(f"reviewer's verdict: {r['verdict']}")
         cites = "".join(
             f'<li><a href="{esc(c["url"])}">{esc(c["title"])}</a></li>' if c["url"] else f"<li>{esc(c['title'])}</li>"
             for c in r["citations"]
         )
         more = ""
         if cites or r["basis"]:
-            basis = f"<p><strong>Basis.</strong> {esc(r['basis'])}</p>" if r["basis"] else ""
-            sources = f"<p><strong>Sources.</strong></p><ul>{cites}</ul>" if cites else ""
+            basis = f"<p>Basis: {esc(r['basis'])}</p>" if r["basis"] else ""
+            sources = f"<ul>{cites}</ul>" if cites else ""
             more = f'<details class="rule-more"><summary>Sources for rule {r["number"]}</summary>{basis}{sources}</details>'
         items.append(
             f'<li class="rule" id="rule-{r["number"]}" data-family="{r["family"]}" data-tag="{r["tag"]}" '
             f'data-route="{r["route"]}" data-reviewed="{"yes" if r["verdict"] else "no"}">'
-            f'<h3 class="rule-h"><span class="rule-n">Rule {r["number"]}</span> '
-            f'<span class="rule-id">{esc(r["id"])}</span></h3>'
+            f'<h3 class="rule-h">Rule {r["number"]} <code>{esc(r["id"])}</code></h3>'
             f'<p class="rule-text">{esc(r["text"])}</p>'
-            f'<p class="chips">{"".join(chips)}</p>{more}</li>'
+            f'<p class="rule-facts">{esc("; ".join(facts))}.</p>{more}</li>'
         )
     return "\n".join(items)
+
+
+def rules_summary_html(rules: list[dict]) -> str:
+    rows = []
+    for route, label in ROUTE_LABEL.items():
+        doc = sum(1 for r in rules if r["route"] == route and r["tag"] == "DOC")
+        prov = sum(1 for r in rules if r["route"] == route and r["tag"] == "PROV")
+        rows.append([label, doc, prov, doc + prov])
+    rows.append(["All rules", sum(r[1] for r in rows), sum(r[2] for r in rows), len(rules)])
+    return table(
+        "The 45 rules by origin and by how AD4Edu-Eval checks them.",
+        ["How the rule is checked", "Documented", "Provisional", "Total"],
+        rows,
+        "t-rules",
+    )
 
 
 def options_html(pairs: list[tuple[str, str]]) -> str:
@@ -319,10 +334,10 @@ def pair_examples_html(pairs: list[dict]) -> str:
         other = sum(1 for v in pair["raters"] if v not in {pair["compliant"], "tie"})
         out.append(
             f"<li><h4>{esc(CATEGORY_LABEL[category])}</h4>"
-            f"<p><strong>On screen.</strong> {esc(pair['screen'])}</p>"
-            f"<p><strong>Follows the standard.</strong> {esc(good)}</p>"
-            f"<p><strong>Breaks the rule.</strong> {esc(bad)}</p>"
-            f"<p><strong>The four raters.</strong> {votes} chose the description that follows the standard, "
+            f"<p>On screen: {esc(pair['screen'])}</p>"
+            f"<p>Follows the standard: {esc(good)}</p>"
+            f"<p>Breaks the rule: {esc(bad)}</p>"
+            f"<p>The four raters: {votes} chose the description that follows the standard, "
             f"{other} chose the other one, {4 - votes - other} found them equal.</p></li>"
         )
     return "\n".join(out)
@@ -545,12 +560,102 @@ def render(template: str, values: dict[str, str]) -> str:
     return out
 
 
+def prose(tex: str) -> str:
+    """LaTeX prose from the paper as plain text."""
+    tex = "\n".join(line for line in tex.splitlines() if not line.lstrip().startswith("%"))
+    tex = re.sub(r"\\footnote\{[^{}]*\}", "", tex)
+    tex = re.sub(r"\s*\\cite[a-z]*\{[^{}]*\}", "", tex)
+    for _ in range(4):
+        tex = re.sub(r"\\(?:textbf|textsc|emph|textit|texttt|mbox|rulebadge)\{([^{}]*)\}", r"\1", tex)
+    tex = tex.replace("``", "\u201c").replace("''", "\u201d").replace("~", " ").replace("\\%", "%")
+    tex = tex.replace("\\&", "&").replace("\\#", "").replace("\\,", " ").replace("--", "\u2013")
+    tex = re.sub(r"\\[a-zA-Z]+\s*", "", tex).replace("{", "").replace("}", "").replace("$", "")
+    return " ".join(tex.split())
+
+
+def load_abstract() -> str:
+    tex = (PAPER / "preprint.tex").read_text(encoding="utf-8")
+    body = tex[tex.index("\\begin{abstract}") + len("\\begin{abstract}") : tex.index("\\end{abstract}")]
+    if "\\begin{minipage}" in body:
+        body = body[: body.index("\\begin{minipage}")]
+    text = prose(body)
+    need(text.startswith("Audio description (AD) aims") and text.endswith("."), "the abstract did not parse as expected")
+    need(len(text.split()) > 120, "the abstract is suspiciously short")
+    return text
+
+
+def corpus_table_html() -> str:
+    tex = (PAPER / "appendix_D.tex").read_text(encoding="utf-8")
+    rows = [r for r in tex_rows(table_before_label(tex, "tab:corpus")) if len(r) == 6 and r[0] != "Subject"]
+    need(len(rows) == 7 and rows[-1][0] == "Total", f"corpus table: unexpected rows {[r[0] for r in rows]}")
+    need(rows[-1][4].replace(",", "") == "2951", "corpus table: the total is not 2,951 moments")
+    return table(
+        "The corpus by subject. Recordings held out for the system evaluation are in parentheses; "
+        "described moments have at least one reference description.",
+        ["Subject", "Lecturers", "Recordings", "Hours", "Moments", "Described"],
+        rows,
+        "t-corpus",
+    )
+
+
+def checks_table_html(by_id: dict) -> str:
+    tex = (PAPER / "preprint.tex").read_text(encoding="utf-8")
+    block = table_before_label(tex, "tab:metric-map")
+    rows = []
+    for line in block.splitlines():
+        if "&" not in line or line.lstrip().startswith("%") or "Category" in line:
+            continue
+        cells = [prose(c) for c in re.sub(r"\\\\\s*$", "", line.strip()).split("&")]
+        if len(cells) == 3:
+            rows.append(cells)
+    need(len(rows) == 6, f"offline-checks table: expected six categories, found {len(rows)}")
+    out = []
+    for (category, anchor, check), key in zip(rows, CATEGORIES):
+        number_ = int(re.search(r"\d+", anchor).group(0))
+        need(by_id[ANCHOR_RULE[key]]["number"] == number_, f"{category}: the paper anchors rule {number_}")
+        out.append([CATEGORY_LABEL[key], f"Rule {number_}", check])
+    return table(
+        "The offline checks of AD4Edu-Eval, one per rule category, with the rule each category's "
+        "controlled pairs are built on. Checks marked mech. run in the mechanical mode; the two marked "
+        "local need a small local model.",
+        ["Category", "Anchor rule", "Offline check"],
+        out,
+        "t-checks",
+        numeric_from=99,
+    )
+
+
+def load_figures() -> dict:
+    path = SITE / "assets" / "img" / "paper" / "figures.json"
+    need(path.exists(), "run source/make_figures.py first")
+    figures = json.loads(path.read_text(encoding="utf-8"))
+    for key, fig in figures.items():
+        need((SITE / fig["src"]).exists(), f"figure file missing: {fig['src']}")
+        need(len(fig["alt"]) > 40, f"{key}: the figure has no usable alt text")
+    return figures
+
+
+def figure_html(fig: dict, lazy: bool = True) -> str:
+    caption = fig["caption"].lstrip(" .")
+    loading = ' loading="lazy" decoding="async"' if lazy else ""
+    return (
+        f'<figure class="fig"><img src="{esc(fig["src"])}" width="{fig["width"]}" height="{fig["height"]}" '
+        f'alt="{esc(fig["alt"])}"{loading}>'
+        f'<figcaption><strong>{esc(fig["title"])}.</strong> {esc(caption)}</figcaption></figure>'
+    )
+
+
+def figure_list_html(figures: dict, keys: list[str]) -> str:
+    return "\n".join(f"<li>{figure_html(figures[key])}</li>" for key in keys)
+
+
 def build() -> dict[str, str]:
     content = json.loads((SITE / "source" / "content.json").read_text(encoding="utf-8"))
     check_figures(content)
     rules = load_rules()
     pairs = load_pairs()
     results = load_results()
+    figures = load_figures()
     by_id = {r["id"]: r for r in rules}
 
     families = [(f, FAMILY_LABEL[f]) for f in FAMILY_LABEL if any(r["family"] == f for r in rules)]
@@ -563,6 +668,14 @@ def build() -> dict[str, str]:
     timeline = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else None
 
     values = {
+        "ABSTRACT": esc(load_abstract()),
+        "FIG_PIPELINE": figure_html(figures["pipeline"], lazy=False),
+        "FIG_MOMENTS": figure_list_html(figures, ["moment-anatomy-1", "moment-anatomy-2", "moment-biology", "moment-math-1", "moment-math-2", "moment-ml"]),
+        "FIG_PLAYER": figure_list_html(figures, ["player-dna", "player-anaphase", "player-transcription", "player-rough-er"]),
+        "FIG_TOOL": figure_list_html(figures, ["tool-help", "tool-shortcuts", "tool-item", "tool-answer"]),
+        "TABLE_CORPUS": corpus_table_html(),
+        "TABLE_CHECKS": checks_table_html(by_id),
+        "TABLE_RULES": rules_summary_html(rules),
         "RULES": rules_html(rules),
         "RULE_COUNT": str(len(rules)),
         "FAMILY_OPTIONS": options_html([("", "Any kind of content")] + families),
@@ -610,7 +723,7 @@ def transcript_html(demo: dict, timeline: dict | None) -> str:
             why = f': {esc(cue["why"])}' if cue["text"] else ""
             rule = f' <span class="why">Rule {cue["rule_number"]}{why}</span>'
         cls = "t-speech" if who == "Lecturer" else "t-ad"
-        items.append(f'<li class="{cls}">{stamp}<strong>{who}.</strong> {esc(text)}{rule}</li>')
+        items.append(f'<li class="{cls}">{stamp}<span class="who">{who}:</span> {esc(text)}{rule}</li>')
     return "\n".join(items)
 
 
