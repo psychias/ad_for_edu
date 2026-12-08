@@ -11,11 +11,18 @@ Computational Linguistics, University of Zurich. Preprint on arXiv.
 
 ## Paper findings
 
-Audio description guidelines, metrics and datasets were written for film and television. In a
-lecture a description has to fit a short pause, add to what the lecturer says, and name what
-the lecturer points at. The paper consolidates professional guidance into a 45-rule standard,
-builds a benchmark of lecture moments, scores descriptions against the standard, and compares
-those scores with the preferences of four blind and low-vision raters.
+Audio description (AD) makes visual media accessible to blind and low-vision (BLV) persons, but
+AD for slide-based university lectures remains largely underexplored. Existing production
+guidelines, evaluation metrics and benchmark datasets are oriented toward entertainment content
+and do not transfer to lectures, where an AD must complement the lecturer's speech, resolve
+deictic references and fit within narrow pauses. The paper proposes AD4Edu: a benchmark,
+AD4Edu-Bench, and a rule-diagnosable compliance metric, AD4Edu-Eval. It consolidates WCAG 2.2,
+the DCMP Description Key and NCAM's STEM description practices into a 45-rule standard,
+collects silver reference ADs, judge-ordered preference pairs and pairwise preferences from four
+BLV raters, and post-trains models with direct preference optimization (DPO). The rubric mode
+of the metric reliably detects violations of the standard, but ADs that comply with it do not
+necessarily match the preferences of BLV persons, most notably on description length when each
+AD is heard in isolation.
 
 ### Benchmark
 
