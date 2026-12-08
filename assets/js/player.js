@@ -21,7 +21,7 @@
   var START = demo.start, END = demo.end, LENGTH = END - START;
   var cues = demo.cues.map(function (c) { return { id: c.id, at: c.at, text: c.text, audio: c.audio, done: false }; });
 
-  var player = null, ready = false, playing = false, holding = null, timer = null, wantPlay = false;
+  var player = null, ready = false, playing = false, holding = null, timer = null, wantPlay = false, lastT = null, resuming = false;
 
   function option(name) {
     var input = controls.querySelector('input[name="' + name + '"]:checked');
@@ -72,7 +72,12 @@
           },
           onStateChange: function (event) {
             var S = window.YT.PlayerState || {};
-            if (event.data === S.PLAYING) { playing = true; watch(); }
+            if (event.data === S.PLAYING) {
+              playing = true;
+              if (holding && !resuming) { stopDescription(); say("Description stopped: the lecture was resumed.", false); }
+              resuming = false;
+              watch();
+            }
             else if (event.data === S.PAUSED || event.data === S.ENDED) { playing = false; }
             if (event.data === S.ENDED) finished();
             label();
@@ -84,7 +89,7 @@
   function start() {
     if (!ready) { wantPlay = true; if (!player) create(); return; }
     wantPlay = false;
-    if (now() >= END - 0.5) { player.seekTo(START, true); cues.forEach(function (c) { c.done = false; }); }
+    if (now() >= END - 0.5) { player.seekTo(START, true); cues.forEach(function (c) { c.done = false; }); lastT = null; }
     player.playVideo();
     say(option("ad") === "on" ? "Playing, descriptions on." : "Playing, descriptions off.", false);
   }
@@ -96,13 +101,20 @@
       if (!ready) return;
       var t = now();
       tick();
-      cues.forEach(function (c) { if (c.done && t < c.at - 1) c.done = false; });
+      // Outside the clip (an advert YouTube plays first, or loading) nothing is delivered.
+      if (t < START - 1 || t > END + 5) { lastT = null; return; }
+      if (lastT !== null && (t < lastT - 0.5 || t > lastT + 1.5)) seeked(t);
+      lastT = t;
       if (t >= END) { player.pauseVideo(); finished(); return; }
       if (option("ad") !== "on" || holding) return;
       for (var i = 0; i < cues.length; i++) {
         if (!cues[i].done && t >= cues[i].at && t < cues[i].at + 3) { deliver(cues[i]); break; }
       }
     }, 200);
+  }
+  function seeked(t) {
+    if (holding || !bar.hidden) { stopDescription(); say("Description stopped: you moved in the lecture.", false); }
+    cues.forEach(function (c) { c.done = c.at <= t; });
   }
   function finished() {
     window.clearInterval(timer);
@@ -117,7 +129,7 @@
     holding = null;
     cont.hidden = true;
     clearBar();
-    if (ready) { player.setVolume(100); if (now() < END) player.playVideo(); }
+    if (ready) { player.setVolume(100); if (now() < END) { resuming = true; player.playVideo(); } }
     label();
   }
   function deliver(cue) {
@@ -164,6 +176,7 @@
     stopDescription();
     cues.forEach(function (c) { c.done = false; });
     if (ready) { player.pauseVideo(); player.seekTo(START, true); }
+    lastT = null;
     playing = false;
     say("Back at the start.", true);
     tick();

@@ -87,6 +87,8 @@ async function axe(label) {
     },
   };
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  // Real playback reaches a moment gradually; a jump straight onto it would be a seek.
+  const goTo = async (t) => { fake.t = t - 0.4; await wait(260); fake.t = t; await wait(450); };
   ok("nothing is loaded from YouTube before Play", !doc.querySelector("#yt iframe") && fake.created === 0);
   ok("the player's controls are shown", !$("controls").hidden);
   $("play").click();
@@ -95,15 +97,28 @@ async function axe(label) {
   ok("the video frame has a title", /^Lecture video: /.test(doc.querySelector("#yt iframe").title));
   ok("the lecture plays", fake.playing === true && $("play").textContent === "Pause");
   const first = demo.cues[0], second = demo.cues[1];
-  fake.t = first.at + 0.1; await wait(450);
+  await goTo(first.at + 0.1);
   ok("at the first moment the description is shown and the lecture waits", !$("ad-bar").hidden && $("ad-bar").textContent === first.text && fake.playing === false);
   ok("the description is played in the study voice", $("ad-audio").src.endsWith(first.audio) && $("ad-audio").__playing === true);
   $("ad-audio").dispatchEvent(new window.Event("ended"));
   ok("when the description ends the lecture resumes", fake.playing === true && $("ad-bar").hidden);
 
+  // The reported bug: rewinding with YouTube's own controls during or after a description.
+  $("restart").click(); $("play").click();
+  await goTo(first.at + 0.1);
+  ok("(rewind) the description holds the lecture", fake.playing === false && $("ad-audio").__playing === true);
+  fake.t = demo.start + 1; fake.playing = true; fake.opts.events.onStateChange({ data: 1 }); await wait(260);
+  ok("(rewind) rewinding and resuming with YouTube's controls stops the description, so it never talks over the lecturer",
+     $("ad-audio").__playing === false && $("ad-bar").hidden && fake.playing === true);
+  await goTo(first.at + 0.1);
+  ok("(rewind) reaching the moment again holds the lecture before the description plays", fake.playing === false && $("ad-audio").__playing === true);
+  $("ad-audio").dispatchEvent(new window.Event("ended"));
+  fake.t = first.at + 1; await wait(450);
+  ok("(seek) a seek that lands inside a moment does not start its description mid-sentence", $("ad-bar").hidden && fake.playing === true);
+
   const reader = doc.querySelector('input[name="voice"][value="reader"]');
   reader.checked = true; reader.dispatchEvent(new window.Event("change", { bubbles: true }));
-  fake.t = second.at + 0.1; await wait(450);
+  await goTo(second.at + 0.1);
   const spoken = await live();
   ok("in screen-reader mode the description goes to the live region, not to audio", spoken === "Description: " + second.text && !$("ad-audio").src.endsWith(second.audio), spoken.slice(0, 80));
   ok("the lecture waits for Continue", fake.playing === false && !$("continue").hidden);
@@ -112,14 +127,14 @@ async function axe(label) {
   const gap = doc.querySelector('input[name="delivery"][value="gap"]'), audioVoice = doc.querySelector('input[name="voice"][value="audio"]');
   gap.checked = true; gap.dispatchEvent(new window.Event("change", { bubbles: true }));
   audioVoice.checked = true; audioVoice.dispatchEvent(new window.Event("change", { bubbles: true }));
-  fake.t = demo.cues[2].at + 0.1; await wait(450);
+  await goTo(demo.cues[2].at + 0.1);
   ok("with the lecture kept running, the description plays over it at lower volume", fake.playing === true && fake.volume < 100 && !$("ad-bar").hidden);
   $("ad-audio").dispatchEvent(new window.Event("ended"));
   ok("the volume comes back after the description", fake.volume === 100);
   const off = doc.querySelector('input[name="ad"][value="off"]');
   off.checked = true; off.dispatchEvent(new window.Event("change", { bubbles: true }));
   $("restart").click(); $("play").click();
-  fake.t = first.at + 0.1; await wait(450);
+  await goTo(first.at + 0.1);
   ok("with descriptions off nothing is delivered", $("ad-bar").hidden && fake.playing === true);
   $("hide-picture").checked = true; $("hide-picture").dispatchEvent(new window.Event("change", { bubbles: true }));
   ok("hiding the picture keeps the sound", $("stage").classList.contains("listen") && !$("sound-only").hidden);
